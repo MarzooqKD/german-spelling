@@ -17,7 +17,7 @@ import { getState, saveState } from './store.js';
 import { check, itemContext } from './checker.js';
 import { dayKey, addDays } from './dates.js';
 import {
-  dueIds, REVIEW_CAP, newWordIdsToday, newSentenceIdsToday, bonusExampleId, applyOutcome,
+  dueIds, REVIEW_CAP, newWordIdsToday, newSentenceIdsToday, bonusExampleId, applyOutcome, checkLevelUp,
 } from './srs.js';
 
 export const EXTRA_ITEMS = 10;
@@ -264,6 +264,8 @@ function finishSession() {
     st.last = s.date;
     st.best = Math.max(Number(st.best) || 0, st.current);
   }
+  // Checked after the session is recorded, so today counts towards the 14 days.
+  const levelup = s.mode === 'daily' ? checkLevelUp(state) : null;
   saveState();
   s.summary = {
     items,
@@ -272,6 +274,7 @@ function finishSession() {
     mistakes: items - firsttry,
     pct: items ? Math.round((correct / items) * 100) : 0,
     streak: st.current,
+    levelup,
   };
 }
 

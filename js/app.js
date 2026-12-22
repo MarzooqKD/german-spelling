@@ -1,6 +1,7 @@
 // App shell: boot, hash router, tab bar, day boundary.
 
-import { loadStrings, t, tx, esc } from './i18n.js';
+import { loadStrings, initGlossary, t, tx, esc } from './i18n.js';
+import { scheduleReminder } from './reminder.js';
 import { loadData } from './data.js';
 import { loadState, getState, useTransientState, defaultState, requestPersist } from './store.js';
 import { dayKey } from './dates.js';
@@ -97,7 +98,7 @@ function render() {
     case 'heute':
       renderHome(view, homeModel(), {
         onStart: () => startPractice(),
-        onSettings: () => openSettingsSheet({ onChange: render }),
+        onSettings: () => openSettingsSheet({ onChange: () => { scheduleReminder(); render(); } }),
       });
       break;
     case 'ueben':
@@ -141,10 +142,17 @@ async function boot() {
     return;
   }
   initSpeech();
+  initGlossary();
+  if (!DEMO) scheduleReminder();
   window.addEventListener('hashchange', render);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDay(); });
   setInterval(checkDay, 60_000);
   render();
+}
+
+// Offline support (BRIEF §1). Not on localhost, so development always sees fresh files.
+if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+  navigator.serviceWorker.register('sw.js').catch((err) => console.warn('service worker:', err));
 }
 
 boot();

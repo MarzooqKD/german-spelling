@@ -80,15 +80,22 @@ export function bonusExampleId(state) {
 }
 
 /**
- * Unseen words for today's session, in order: current level first, then the
- * previous level's leftovers. Already reduced by words introduced earlier today.
+ * Unseen words for today's session (BRIEF §5, §6), already reduced by words introduced
+ * earlier today. While the level below still has unseen words (after a level-up), 70 %
+ * come from the current level and 30 % from the one below; either side fills in if the
+ * other runs out. Within a level: file order (easiest topics first).
  */
 export function newWordIdsToday(state, today) {
   const want = Math.max(0, newWordsPerDay(state) - introducedOn(state, today));
-  const lvl = state.level;
-  const prev = LEVELS[LEVELS.indexOf(lvl) - 1];
-  const pool = [...unseenWords(state, lvl), ...(prev ? unseenWords(state, prev) : [])];
-  return pool.slice(0, want).map((w) => w.id);
+  if (!want) return [];
+  const prev = LEVELS[LEVELS.indexOf(state.level) - 1];
+  const cur = unseenWords(state, state.level);
+  const below = prev ? unseenWords(state, prev) : [];
+  let nBelow = below.length ? Math.round(want * 0.3) : 0;
+  let nCur = want - nBelow;
+  if (cur.length < nCur) { nBelow += nCur - cur.length; nCur = cur.length; }
+  if (below.length < nBelow) { nCur = Math.min(cur.length, nCur + nBelow - below.length); nBelow = below.length; }
+  return [...cur.slice(0, nCur), ...below.slice(0, nBelow)].map((w) => w.id);
 }
 
 /** How many new words today's session would actually offer. */
@@ -130,4 +137,42 @@ export function rollingAccuracy(state, level = state.level, window = 100) {
   if (!recent.length) return { pct: 0, n: 0 };
   const ok = recent.filter((a) => a.ok).length;
   return { pct: Math.round((ok / recent.length) * 100), n: recent.length };
+}
+
+// ---------------------------------------------------------------- levels (BRIEF §6)
+
+export const LEVEL_UP_SEEN = 200;
+export const LEVEL_UP_DAYS = 14;
+
+/** Items (words + sentences) of `level` the learner has seen. */
+export function seenAtLevel(state, level) {
+  let n = 0;
+  for (const [id, p] of Object.entries(state.items)) {
+    if (p.box === undefined) continue;
+    if ((data.wordById.get(id) ?? data.sentenceById.get(id))?.level === level) n++;
+  }
+  return n;
+}
+
+/** Days with a finished daily session while at `level`. */
+export function sessionDaysAtLevel(state, level) {
+  return new Set(
+    state.sessions.filter((s) => s.level === level && (s.kind ?? 'daily') === 'daily').map((s) => s.date),
+  ).size;
+}
+
+/**
+ * Unlock the next level when rolling accuracy ≥ 90 %, ≥ 200 items of the level seen and
+ * ≥ 14 session days at the level (automatic mode only). Returns the new level or null.
+ */
+export function checkLevelUp(state) {
+  if (state.settings.levelMode === 'manual') return null;
+  const next = nextLevel(state.level);
+  if (!next) return null;
+  const acc = rollingAccuracy(state);
+  if (acc.pct < LEVEL_UP_ACCURACY * 100) return null;
+  if (seenAtLevel(state, state.level) < LEVEL_UP_SEEN) return null;
+  if (sessionDaysAtLevel(state, state.level) < LEVEL_UP_DAYS) return null;
+  state.level = next;
+  return next;
 }

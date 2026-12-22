@@ -389,7 +389,7 @@ export function check(typedRaw, expectedRaw, ctx = {}) {
 export function itemContext(item) {
   return {
     noun: item.pos === 'noun',
-    sentence: String(item.id).startsWith('s'),
+    sentence: item.sentence ?? String(item.id).startsWith('s'),
     tags: item.tags ?? [],
   };
 }

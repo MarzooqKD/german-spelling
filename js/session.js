@@ -1,20 +1,27 @@
 // Builds and runs a practice session (BRIEF §3 Üben, §5).
 //
-// Daily session = reviews due (max 40, oldest first) + new words, each block shuffled.
-// Sentences and the weak-spot drill join in step 5.
-// After the daily session is finished, Start offers "Noch 10 Wörter": an extra round of
-// the learner's shakiest words that leaves the Leitner boxes alone.
+// Daily session (BRIEF §3) = reviews due (max 40, oldest first) + new words + sentences
+// (+ one bonus example dictation of a mastered word) + one weak-spot drill of 10 items,
+// in that order, each block shuffled.
+// After the daily session is finished, Start offers "Noch 10 Wörter": another weak-spot
+// drill (or, before any weak spot is known, a round of the shakiest words).
+// Fehler → "10 Wörter üben" starts a drill-only session for one mistake type.
+// Drill items change Leitner boxes only if they are already in the learner's set.
 //
 // The running session lives in state.active and is saved after every answer, so
 // quitting (✕, closing the app) keeps everything answered so far and "Weiter" resumes.
 
 import { data, itemById, expectedAnswer } from './data.js';
+import { weakestType } from './stats.js';
 import { getState, saveState } from './store.js';
 import { check, itemContext } from './checker.js';
 import { dayKey, addDays } from './dates.js';
-import { dueIds, REVIEW_CAP, newWordIdsToday, applyOutcome } from './srs.js';
+import {
+  dueIds, REVIEW_CAP, newWordIdsToday, newSentenceIdsToday, bonusExampleId, applyOutcome,
+} from './srs.js';
 
 export const EXTRA_ITEMS = 10;
+export const DRILL_ITEMS = 10;
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -33,18 +40,47 @@ export function pendingSession(state = getState(), today = dayKey()) {
   return a && a.date === today && a.index < a.entries.length ? a : null;
 }
 
+/** Has today's daily session been finished? (Drill-only sessions don't count.) */
 export function dailyDone(state = getState(), today = dayKey()) {
-  return state.sessions.some((s) => s.date === today);
+  return state.sessions.some((s) => s.date === today && (s.kind ?? 'daily') === 'daily');
+}
+
+/**
+ * Drill items for a mistake type: the learner's own recent wrong items of that type
+ * first (BRIEF §3 Fehler), then words from drills.json. Skips ids in `exclude`.
+ */
+export function drillIds(state, typeId, exclude = new Set(), n = DRILL_ITEMS) {
+  const picked = [];
+  const take = (id) => {
+    if (picked.length >= n || exclude.has(id) || picked.includes(id) || !itemById(id)) return;
+    picked.push(id);
+  };
+  for (let i = state.attempts.length - 1; i >= 0 && picked.length < n; i--) {
+    const a = state.attempts[i];
+    if (!a.ok && a.type === typeId) take(a.item);
+  }
+  for (const id of shuffle(data.drillItemIds.get(typeId) ?? [])) take(id);
+  return picked;
 }
 
 function buildDaily(state, today) {
   const reviews = dueIds(state, today)
-    .filter((id) => data.wordById.has(id))
+    .filter((id) => itemById(id))
     .slice(0, REVIEW_CAP);
-  const fresh = newWordIdsToday(state, today).filter((id) => !reviews.includes(id));
+  const used = new Set(reviews);
+  const fresh = newWordIdsToday(state, today).filter((id) => !used.has(id));
+  fresh.forEach((id) => used.add(id));
+  const sentences = newSentenceIdsToday(state, today).filter((id) => !used.has(id));
+  const bonus = bonusExampleId(state);
+  if (bonus && !used.has(bonus)) sentences.push(bonus);
+  sentences.forEach((id) => used.add(id));
+  const weak = weakestType(state.attempts);
+  const drill = weak ? drillIds(state, weak.id, used) : [];
   return [
     ...shuffle(reviews).map((id) => entry(id, 'review')),
     ...shuffle(fresh).map((id) => entry(id, 'new')),
+    ...shuffle(sentences).map((id) => entry(id, 'sentence')),
+    ...drill.map((id) => entry(id, 'drill')),
   ];
 }
 
@@ -84,17 +120,40 @@ export function startSession() {
     finishSession();
   }
   const extra = dailyDone(state, today);
+  let entries;
+  if (!extra) entries = buildDaily(state, today);
+  else {
+    const weak = weakestType(state.attempts);
+    entries = weak ? drillIds(state, weak.id).map((id) => entry(id, 'drill')) : buildExtra(state);
+  }
   current = {
     date: today,
     mode: extra ? 'extra' : 'daily',
     startedAt: Date.now(),
-    entries: extra ? buildExtra(state) : buildDaily(state, today),
+    entries,
     index: 0,
   };
   if (current.entries.length) {
     state.active = current;
     saveState();
   }
+  return current;
+}
+
+/**
+ * Drill-only session for one mistake type (Fehler → "10 Wörter üben"). Not saved
+ * for "Weiter": a daily session in progress stays untouched.
+ */
+export function startDrillSession(typeId) {
+  const state = getState();
+  current = {
+    date: dayKey(),
+    mode: 'drill',
+    type: typeId,
+    startedAt: Date.now(),
+    entries: drillIds(state, typeId).map((id) => entry(id, 'drill')),
+    index: 0,
+  };
   return current;
 }
 
@@ -151,10 +210,13 @@ export function closeEntry(result) {
   const e = currentEntry();
   e.result = result;
   const today = current.date;
-  if (current.mode === 'extra') {
-    const p = (state.items[e.id] ??= { seen: 0, wrong: 0 });
-    p.seen = (p.seen ?? 0) + 1;
-    p.last = today;
+  const inSet = state.items[e.id]?.box !== undefined;
+  if (e.kind === 'drill' && inSet) {
+    applyOutcome(state, e.id, result === 'wrong' ? 'wrong' : e.firstOk ? 'first' : 'retyped', today);
+  } else if (e.kind === 'drill' || current.mode === 'extra') {
+    // Not in the learner's set (drill), or the shakiest-words round: boxes stay.
+    const p = state.items[e.id];
+    if (p) { p.seen = (p.seen ?? 0) + 1; p.last = today; }
   } else {
     const outcome = result === 'wrong' ? 'wrong' : e.firstOk ? 'first' : 'retyped';
     applyOutcome(state, e.id, outcome, today);
@@ -186,17 +248,18 @@ function finishSession() {
   const firsttry = firstPass.filter((e) => e.firstOk).length;
   state.sessions.push({
     date: s.date,
+    kind: s.mode,
     items,
     correct,
     firsttry,
     level: state.level,
     minutes: Math.max(1, Math.round((Date.now() - s.startedAt) / 60000)),
   });
-  state.active = null;
+  if (s.mode !== 'drill') state.active = null;
 
-  // Streak: consecutive days with a finished session.
+  // Streak: consecutive days with a finished daily session.
   const st = state.streak;
-  if (st.last !== s.date) {
+  if (s.mode === 'daily' && st.last !== s.date) {
     st.current = st.last === addDays(s.date, -1) ? (Number(st.current) || 0) + 1 : 1;
     st.last = s.date;
     st.best = Math.max(Number(st.best) || 0, st.current);

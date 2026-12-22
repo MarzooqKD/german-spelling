@@ -38,11 +38,45 @@ export function unseenWords(state, level) {
   return data.words.filter((w) => w.level === level && state.items[w.id]?.box === undefined);
 }
 
-/** Words first shown on `today` (they count against the daily new-word quota). */
-export function introducedOn(state, today) {
+/** Items first shown on `today` that match `pred` (they count against the daily quotas). */
+export function introducedOn(state, today, pred = (id) => data.wordById.has(id)) {
   let n = 0;
-  for (const [id, p] of Object.entries(state.items)) if (p.added === today && data.wordById.has(id)) n++;
+  for (const [id, p] of Object.entries(state.items)) if (p.added === today && pred(id)) n++;
   return n;
+}
+
+const isSentence = (id) => data.sentenceById.has(id);
+
+/** Sentences never seen at `level`, in file order. */
+export function unseenSentences(state, level) {
+  return data.sentences.filter((x) => x.level === level && state.items[x.id]?.box === undefined);
+}
+
+/**
+ * New sentences for today (BRIEF §6): they follow the current level; one of the daily
+ * ones may come from one level below while that level still has unseen sentences.
+ */
+export function newSentenceIdsToday(state, today) {
+  const want = Math.max(0, (state.settings.sentences ?? 3) - introducedOn(state, today, isSentence));
+  if (!want) return [];
+  const prev = LEVELS[LEVELS.indexOf(state.level) - 1];
+  const cur = unseenSentences(state, state.level);
+  const below = prev ? unseenSentences(state, prev) : [];
+  const fromBelow = want >= 2 && below.length ? 1 : 0;
+  const picked = [...below.slice(0, fromBelow), ...cur.slice(0, want - fromBelow)];
+  if (picked.length < want) picked.push(...below.slice(fromBelow, fromBelow + want - picked.length));
+  return picked.map((x) => x.id);
+}
+
+/** A mastered word whose example sentence hasn't been dictated yet (BRIEF §2), or null. */
+export function bonusExampleId(state) {
+  for (const w of data.words) {
+    if (!w.example) continue;
+    if ((state.items[w.id]?.box ?? -1) < MASTERED_BOX) continue;
+    const xid = `x${w.id}`;
+    if (state.items[xid]?.box === undefined) return xid;
+  }
+  return null;
 }
 
 /**

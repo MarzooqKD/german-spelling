@@ -261,9 +261,119 @@ h1, h2 { margin: 0; }
 .yesterday-card .acc { font-weight: 600; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 
-/* ---------- placeholder views ---------- */
+/* ---------- page header, filter chips (Fehler, Wörter, Üben) ---------- */
 
-.stub h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.stub h1, .page-head h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.page-head { display: flex; flex-direction: column; gap: 4px; padding-top: 24px; }
+.page-sub { margin: 0; font-size: 13px; color: var(--muted); }
+.empty-note { margin: 24px 0 0; color: var(--muted); }
+
+.filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.filter-chip {
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 13px; font-weight: 500;
+  cursor: pointer;
+}
+.filter-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.filter-chip:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- Fehler (design/Mistakes.html) ---------- */
+
+.type-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.type-card { padding: 0 0 16px; overflow: hidden; }
+.type-head {
+  width: 100%;
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 18px 10px;
+  border: none; background: transparent; text-align: left;
+  cursor: pointer;
+}
+.type-badge { width: 40px; height: 40px; font-size: 16px; border-radius: 10px; }
+.type-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.type-name { font-size: 15px; font-weight: 600; }
+.type-sub { font-size: 12px; color: var(--muted); }
+.type-pct { font-size: 18px; font-weight: 700; flex-shrink: 0; }
+.type-bar { margin: 0 18px; }
+.type-body { display: flex; flex-direction: column; gap: 14px; padding: 14px 18px 0; }
+.type-rule {
+  margin: 0; padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--ground);
+  font-size: 13px; color: var(--muted); line-height: 1.5;
+}
+.type-drill { height: 48px; font-size: 15px; border-radius: 14px; }
+
+/* ---------- Wörter (design/Words.html) ---------- */
+
+.search {
+  display: flex; align-items: center; gap: 10px;
+  height: 46px; margin-top: 16px; padding: 0 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.search svg { width: 18px; height: 18px; flex-shrink: 0; }
+.search input {
+  flex: 1; min-width: 0;
+  border: none; outline: none; background: transparent;
+  font: inherit; font-size: 16px; /* ≥ 16 px: iOS doesn't zoom on focus */
+  color: var(--text);
+  padding: 0;
+  -webkit-appearance: none; appearance: none;
+}
+.word-groups { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+.word-group { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+.group-head { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 8px; }
+.group-count { font-size: 12px; color: var(--muted); }
+.word-card { border-radius: 18px; overflow: hidden; }
+.word-row { position: relative; border-bottom: 1px solid var(--border); }
+.word-row:last-child { border-bottom: none; }
+.word-row.open { background: var(--accent-tint); }
+.word-main {
+  width: 100%;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px;
+  padding: 14px 16px;
+  border: none; background: transparent; text-align: left;
+  cursor: pointer;
+}
+.word-row.open .word-main { padding-right: 68px; }
+.dot { width: 10px; height: 10px; border-radius: 5px; flex-shrink: 0; background: var(--border); }
+.dot.learning { background: var(--accent); }
+.dot.mastered { background: var(--right); }
+.word-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.word-de { font-size: 18px; font-weight: 500; }
+.word-row.open .word-de { font-size: 20px; font-weight: 600; }
+.word-sub { font-size: 12px; color: var(--muted); }
+.word-chev svg { width: 16px; height: 16px; color: var(--muted); }
+.word-speak {
+  position: absolute; top: 14px; right: 16px;
+  width: 44px; height: 44px; border-radius: 22px;
+  border: none; background: var(--accent); color: var(--on-accent);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.word-speak svg { width: 20px; height: 20px; }
+.word-more { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 14px; }
+.word-example {
+  margin: 0; padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 15px; line-height: 1.45;
+}
+.tag-chip {
+  font-size: 11px; font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
 
 /* ---------- sheet ---------- */
 
@@ -432,6 +542,8 @@ h1, h2 { margin: 0; }
   padding: 0;
   line-height: 1.3;
 }
+.drill[data-sentence] .answer-box input { font-size: 20px; }
+.pill[hidden] { display: none; }
 .answer-box input::placeholder { color: var(--muted); opacity: 0.45; }
 .answer-box input:disabled { opacity: 1; -webkit-text-fill-color: var(--text); }
 .answer-box.is-right { border-color: var(--right); background: color-mix(in srgb, var(--right) 12%, var(--card)); }

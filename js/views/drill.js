@@ -18,7 +18,7 @@
 
 import { t, tx, esc, gloss } from '../i18n.js';
 import { icons } from '../icons.js';
-import { data } from '../data.js';
+import { data, isSentenceId } from '../data.js';
 import { TYPE_BADGE } from '../stats.js';
 import { speakItem, stopSpeech, noGermanVoice, onVoicesChanged } from '../speech.js';
 import {
@@ -29,6 +29,7 @@ const LONG_PRESS_MS = 400;
 const RIGHT_FLASH_MS = 500;
 const MEANING_AFTER = 2;
 const GIVE_UP_AFTER = 3;
+const KIND_KEY = { review: 'drill.review', new: 'drill.new', sentence: 'drill.sentence', drill: 'drill.weakspot' };
 const SHORT_SCREEN = 600; // px of visible height; below this the keyboard is up on a phone
 
 let mounted = null; // { root, cleanup }
@@ -232,14 +233,18 @@ export function mountDrill(root, { onDone }) {
     const item = currentItem();
     renderStrip();
     els.level.textContent = item.level;
-    const kindKey = e.kind === 'review' ? 'drill.review' : 'drill.new';
+    const sentence = isSentenceId(item.id);
+    const kindKey = KIND_KEY[e.kind] ?? 'drill.review';
     const of = { i: s.index + 1, n: s.entries.length };
     els['meta-left'].textContent = `${t('drill.of', of)} · ${t(kindKey)}`;
     els['meta-left'].dataset.gloss = `${gloss('drill.of', of)} · ${gloss(kindKey)}`;
-    const posKey = item.pos === 'noun' ? 'drill.noun' : 'drill.word';
-    els['meta-right'].textContent = t(posKey);
-    els['meta-right'].dataset.gloss = gloss(posKey);
-    speaker.setAttribute('aria-label', t('drill.play'));
+    // "Satz" already sits on the left for the sentence block; don't say it twice.
+    const posKey = item.pos === 'noun' ? 'drill.noun'
+      : sentence ? (e.kind === 'sentence' ? null : 'drill.sentence') : 'drill.word';
+    els['meta-right'].textContent = posKey ? t(posKey) : '';
+    els['meta-right'].dataset.gloss = posKey ? gloss(posKey) : '';
+    speaker.setAttribute('aria-label', t(sentence ? 'drill.play.sentence' : 'drill.play'));
+    drill.toggleAttribute('data-sentence', sentence);
 
     renderMeaning();
     input.value = '';
@@ -255,6 +260,13 @@ export function mountDrill(root, { onDone }) {
     const e = currentEntry();
     const item = currentItem();
     const m = els.meaning;
+    // Sentences never show English (BRIEF §3); drill-only items may have none.
+    if (isSentenceId(item.id) || !item.en) {
+      m.hidden = true;
+      drill.removeAttribute('data-meaning');
+      return;
+    }
+    m.hidden = false;
     drill.toggleAttribute('data-meaning', e.tries >= MEANING_AFTER);
     if (e.tries >= MEANING_AFTER) {
       m.innerHTML = `<span>${tx('drill.meaning', {}, 'span', 'class="muted"')}: ${esc(item.en)}</span>`;

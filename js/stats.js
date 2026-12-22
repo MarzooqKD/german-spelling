@@ -2,9 +2,9 @@
 
 import { data, itemById, isSentenceId, expectedAnswer } from './data.js';
 import { check, itemContext } from './checker.js';
-import { addDays, dayKey, weekKeys } from './dates.js';
-import { pendingSession } from './session.js';
-import { nextLevel, reviewsDueToday, newWordsToday, rollingAccuracy, LEVEL_UP_ACCURACY } from './srs.js';
+import { addDays, dayKey, weekKeys, daysBetween } from './dates.js';
+import { pendingSession, dailyDone, DRILL_ITEMS } from './session.js';
+import { nextLevel, reviewsDueToday, newWordsToday, newSentenceIdsToday, bonusExampleId, rollingAccuracy, LEVEL_UP_ACCURACY } from './srs.js';
 
 // Letter badge per mistake type (design/Mistakes.html style).
 export const TYPE_BADGE = {
@@ -32,6 +32,7 @@ export function candidateTypes(item) {
   const out = new Set();
   for (const tag of item.tags ?? []) if (TAG_TO_TYPE[tag]) out.add(TAG_TO_TYPE[tag]);
   if (item.pos === 'noun') { out.add('artikel'); if (item.plural) out.add('plural'); }
+  if (item.drill) out.add(item.drill);
   return out;
 }
 
@@ -125,20 +126,21 @@ export function buildHomeModel(state, now = new Date()) {
   const weak = weakestType(state.attempts);
   const pending = pendingSession(state, today);
   const todaySessions = state.sessions.filter((s) => s.date === today);
-  const done = todaySessions.length > 0;
+  const done = dailyDone(state, today);
   let reviews, newWords, sentences, drillItems;
   if (pending) {
     // Resuming: what is left of the session that was started.
     const left = pending.entries.slice(pending.index).filter((e) => e.result === null && !e.requeue);
-    reviews = left.filter((e) => e.kind === 'review').length;
-    newWords = left.filter((e) => e.kind === 'new').length;
-    sentences = 0;
-    drillItems = 0;
+    const count = (k) => left.filter((e) => e.kind === k).length;
+    reviews = count('review');
+    newWords = count('new');
+    sentences = count('sentence');
+    drillItems = count('drill');
   } else {
     reviews = reviewsDueToday(state, today);
     newWords = newWordsToday(state, today);
-    sentences = state.settings.sentences;
-    drillItems = weak ? 10 : 0;
+    sentences = newSentenceIdsToday(state, today).length + (bonusExampleId(state) ? 1 : 0);
+    drillItems = weak ? Math.min(DRILL_ITEMS, data.drillItemIds.get(weak.id)?.length ?? 0) : 0;
   }
   const seconds = (reviews + newWords + drillItems) * 20 + sentences * 40;
   const sum = (arr, k) => arr.reduce((n, s) => n + (s[k] ?? 0), 0);
@@ -200,5 +202,61 @@ export function buildHomeModel(state, now = new Date()) {
       errors: weak.errors,
     },
     yesterday: yesterdayModel,
+  };
+}
+
+/** Whole days from the local day of `iso` to `today`. */
+function daysAgo(iso, today) {
+  return daysBetween(localDay(iso), today);
+}
+
+export const MISTAKE_WINDOW_DAYS = 30;
+
+/**
+ * Fehler tab (BRIEF §3): the 20 types over the last 30 days, optionally for one level,
+ * sorted by accuracy ascending (types without answers last).
+ */
+export function mistakesModel(state, level = 'all', now = new Date()) {
+  const today = dayKey(now);
+  const from = addDays(today, -(MISTAKE_WINDOW_DAYS - 1));
+  const attempts = state.attempts.filter((a) => {
+    if (localDay(a.t) < from) return false;
+    return level === 'all' || itemById(a.item)?.level === level;
+  });
+  const stats = typeStats(attempts);
+  const types = data.drills.map((d) => {
+    const s = stats.get(d.id);
+    const recent = [];
+    const seen = new Set();
+    for (let i = attempts.length - 1; i >= 0 && recent.length < 6; i--) {
+      const a = attempts[i];
+      if (a.ok || a.type !== d.id || seen.has(a.item)) continue;
+      const item = itemById(a.item);
+      if (!item) continue;
+      seen.add(a.item);
+      recent.push(chipSegments(item, a.typed));
+    }
+    return {
+      id: d.id,
+      name: d.name,
+      rule: d.rule_de,
+      badge: TYPE_BADGE[d.id] ?? d.id,
+      total: s.total,
+      errors: s.errors,
+      pct: s.pct,
+      mastered: s.mastered,
+      lastDays: s.last ? daysAgo(s.last, today) : null,
+      recent,
+    };
+  });
+  types.sort((a, b) => {
+    if (a.pct === null || b.pct === null) return (a.pct === null) - (b.pct === null);
+    return a.pct - b.pct || b.errors - a.errors;
+  });
+  return {
+    answers: attempts.length,
+    errors: attempts.filter((a) => !a.ok).length,
+    types,
+    any: state.attempts.length > 0,
   };
 }

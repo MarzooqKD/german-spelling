@@ -8,9 +8,10 @@ import { icons } from './icons.js';
 import { buildHomeModel } from './stats.js';
 import { demoHomeModel } from './demo.js';
 import { initSpeech, stopSpeech } from './speech.js';
-import { startSession, endSession } from './session.js';
+import { startSession, startDrillSession, endSession } from './session.js';
 import { renderHome } from './views/home.js';
-import { renderStub } from './views/stub.js';
+import { renderMistakes } from './views/mistakes.js';
+import { renderWords } from './views/words.js';
 import { renderPracticeLanding, openSummarySheet } from './views/practice.js';
 import { mountDrill, unmountDrill, drillMounted } from './views/drill.js';
 import { openSettingsSheet } from './views/settings.js';
@@ -55,8 +56,8 @@ const homeModel = () => (DEMO ? demoHomeModel() : buildHomeModel(getState()));
  * Start tap handler. Runs synchronously inside the tap so that iOS allows the first
  * utterance and opens the keyboard (BRIEF §7).
  */
-function startPractice() {
-  const session = startSession();
+function startPractice(drillType = null) {
+  const session = typeof drillType === 'string' ? startDrillSession(drillType) : startSession();
   if (!session.entries.length) {
     endSession();
     return;
@@ -76,7 +77,7 @@ function onDrillDone(summary) {
 function render() {
   dropSheet();
   view.classList.remove('is-drill');
-  const { route } = parseHash();
+  const { route, params } = parseHash();
 
   // A running drill owns the screen; the hash change it caused must not re-render it.
   if (route === 'ueben' && drillMounted()) {
@@ -95,15 +96,19 @@ function render() {
   switch (route) {
     case 'heute':
       renderHome(view, homeModel(), {
-        onStart: startPractice,
+        onStart: () => startPractice(),
         onSettings: () => openSettingsSheet({ onChange: render }),
       });
       break;
     case 'ueben':
-      renderPracticeLanding(view, homeModel(), { onStart: startPractice });
+      renderPracticeLanding(view, homeModel(), { onStart: () => startPractice() });
       break;
-    case 'fehler': renderStub(view, 'nav.mistakes'); break;
-    case 'woerter': renderStub(view, 'nav.words'); break;
+    case 'fehler':
+      renderMistakes(view, getState(), { params, onDrill: (id) => startPractice(id) });
+      break;
+    case 'woerter':
+      renderWords(view, getState());
+      break;
   }
   document.title = t('app.title');
   window.scrollTo(0, 0);

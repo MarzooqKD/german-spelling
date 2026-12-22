@@ -7,7 +7,7 @@ export const MAX_ATTEMPTS = 3000;
 
 export function defaultSettings() {
   return {
-    name: 'Kofi',
+    name: 'Marzooq',
     voice: null,          // voiceURI of the chosen de-* voice
     rate: 0.9,
     slowRate: 0.6,
@@ -40,6 +40,9 @@ export function migrate(raw) {
     return defaultState();
   }
   const base = defaultState();
+  // The learner's name changed from the brief's "Kofi"; progress saved before then
+  // still carries it.
+  if (raw.settings?.name === 'Kofi') raw.settings.name = base.settings.name;
   return {
     ...base,
     ...raw,

@@ -5,7 +5,7 @@
 // VERSION: the browser sees sw.js changed, caches the new set, then drops the old one.
 // tests/check-sw.mjs checks that FILES lists everything the app serves.
 
-const VERSION = '2026-12-22.1';
+const VERSION = '2026-12-22.2';
 const CACHE = `rechtschreibung-${VERSION}`;
 
 const FILES = [

@@ -6,7 +6,7 @@ const seg = (text, wrong = false) => ({ text, wrong });
 export function demoHomeModel(now = new Date()) {
   return {
     now,
-    name: 'Kofi',
+    name: 'Marzooq',
     session: { reviews: 18, newWords: 8, sentences: 3, minutes: 12, done: false, donePct: null },
     streak: { days: 14, week: [true, true, true, true, true, true, false] },
     level: { level: 'A1', pct: 84, next: 'A2', target: 90 },

@@ -395,7 +395,11 @@ h1, h2 { margin: 0; }
 
 /* Keyboard up: drop the hints first, then the pill. */
 @container (max-height: 300px) { .hints { display: none; } .drill-stage { gap: 12px; } }
-@container (max-height: 170px) { .pill { display: none; } }
+@container (max-height: 170px) { .drill[data-mode="type"] .pill { display: none; } }
+/* Korrektur up: the meaning (after 2 misses) matters more than the speaker,
+   which "Nochmal hören" duplicates. */
+@container (max-height: 110px) { .drill:not([data-mode="type"]) .speaker { display: none; } }
+@container (max-height: 40px) { .pill { display: none; } }
 
 .drill-answer {
   padding: 0 20px 12px;
@@ -466,16 +470,108 @@ h1, h2 { margin: 0; }
   font-weight: 600;
 }
 
-.reveal { display: flex; flex-direction: column; gap: 12px; }
-.reveal[hidden] { display: none; }
-.reveal-text { display: flex; flex-direction: column; gap: 4px; padding: 0 4px; }
-.reveal-answer { font-size: 22px; font-weight: 600; color: var(--right); }
-.btn-next { height: 48px; font-size: 16px; }
+/* ---------- Korrektur panel (design/Feedback.html) ---------- */
 
-/* ---------- summary ---------- */
+.btn-secondary {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 52px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px; font-weight: 600;
+  cursor: pointer;
+}
 
-.summary { display: flex; flex-direction: column; gap: 20px; }
-.summary h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.drill-answer { position: relative; }
+
+/* What each mode shows. The input never gets display:none (iOS would drop the keyboard):
+   in the panel it is shrunk to an invisible, still-focused 1 px box. */
+.korrektur, .k-ref { display: none; }
+.drill[data-mode="panel"] .korrektur,
+.drill[data-mode="given"] .korrektur { display: flex; }
+.drill[data-mode="retype"] .k-ref { display: flex; }
+.drill[data-mode="panel"] :is(.answer-head, .keys),
+.drill[data-mode="given"] :is(.answer-head, .keys) { display: none; }
+.drill[data-mode="panel"] .answer-box,
+.drill[data-mode="given"] .answer-box,
+.drill[data-mode="done"] .answer-box {
+  position: absolute; left: 0; bottom: 0;
+  width: 1px; height: 1px; padding: 0; border: 0;
+  opacity: 0; overflow: hidden; pointer-events: none;
+}
+.drill [data-el="retype"], .drill [data-el="next"] { display: none; }
+.drill[data-mode="panel"] [data-el="retype"] { display: flex; }
+.drill[data-mode="given"] [data-el="next"] { display: flex; }
+
+/* Panel up: the speaker steps back to the small white button of the mockup. */
+.drill:is([data-mode="panel"], [data-mode="given"], [data-mode="retype"]) .speaker {
+  width: min(72px, 60cqh); height: min(72px, 60cqh); min-width: 44px; min-height: 44px;
+  background: var(--card); color: var(--accent);
+  border: 1px solid var(--border); box-shadow: none;
+}
+.drill:is([data-mode="panel"], [data-mode="given"], [data-mode="retype"]) :is(.hints, .voice-none) { display: none; }
+.drill:is([data-mode="panel"], [data-mode="given"], [data-mode="retype"]) .drill-stage { gap: 10px; }
+
+.korrektur { flex-direction: column; gap: 10px; }
+.k-diff { border-radius: 16px; overflow: hidden; }
+.k-row { padding: 12px 18px; display: flex; flex-direction: column; gap: 4px; }
+.k-typed { border-bottom: 1px solid var(--border); }
+.k-correct { background: var(--ground); }
+.k-correct .eyebrow { color: var(--right); }
+.k-text { font-size: 22px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.k-typed .k-text { color: var(--muted); }
+.bad {
+  color: var(--wrong);
+  text-decoration: underline;
+  text-decoration-color: var(--wrong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.bad.gap {
+  display: inline-block;
+  width: 0.45em; height: 1em;
+  vertical-align: -0.15em;
+  border-bottom: 2px solid var(--wrong);
+  text-decoration: none;
+}
+.fix { color: var(--right); font-weight: 600; }
+
+.k-type {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--accent-tint);
+}
+.k-badge {
+  width: 28px; height: 28px; flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--accent); color: var(--on-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+}
+.k-type-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.k-type-name { font-size: 14px; font-weight: 600; }
+.k-type-rule, .k-type-nth { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+.k-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.k-actions .btn-primary { height: 52px; border-radius: 14px; font-size: 15px; }
+
+.k-ref { align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 0 4px; }
+.k-ref .eyebrow { color: var(--right); }
+.k-ref .de { font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
+
+/* Keyboard up (data-short, from visualViewport): tighten the panel. Before the meaning
+   appears the rule gets the room; once "Englisch: …" shows, the rule (already seen at
+   the first miss) steps aside for it. */
+.drill[data-short]:is([data-mode="panel"], [data-mode="given"]) .k-row { padding: 8px 16px; gap: 2px; }
+.drill[data-short]:is([data-mode="panel"], [data-mode="given"]) .k-text { font-size: 20px; }
+.drill[data-short]:is([data-mode="panel"], [data-mode="given"]):not([data-meaning]) .pill { display: none; }
+.drill[data-short][data-meaning]:is([data-mode="panel"], [data-mode="given"]) .k-type-rule { display: none; }
+
+/* ---------- summary sheet ---------- */
+
+.summary-sheet { min-height: 0; }
 .summary-card { padding: 22px; display: flex; flex-direction: column; gap: 6px; }
 .summary-big { display: flex; align-items: baseline; gap: 6px; }
 .summary-big .big-num { font-size: 48px; }
@@ -484,6 +580,7 @@ h1, h2 { margin: 0; }
 .summary-list dt { font-size: 22px; font-weight: 700; }
 .summary-list dd { margin: 0; font-size: 13px; color: var(--muted); }
 .summary-streak { margin-top: 12px; font-size: 14px; font-weight: 600; }
+.summary-levelup { font-size: 14px; font-weight: 600; color: var(--right); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

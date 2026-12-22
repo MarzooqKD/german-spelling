@@ -1,11 +1,12 @@
 // Leitner boxes, due items and level logic (BRIEF §5, §6).
-// Step 1 holds only what Heute needs to count; box updates arrive in step 4.
 
 import { data, itemById } from './data.js';
+import { addDays } from './dates.js';
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 export const INTERVALS = [0, 1, 3, 7, 14, 30, 60, 120];
 export const MASTERED_BOX = 6;
+export const MAX_BOX = INTERVALS.length - 1;
 export const REVIEW_CAP = 40;
 export const LEVEL_UP_ACCURACY = 0.9;
 const DEFAULT_NEW_WORDS = { A1: 8, A2: 8, B1: 6, B2: 5 };
@@ -37,13 +38,47 @@ export function unseenWords(state, level) {
   return data.words.filter((w) => w.level === level && state.items[w.id]?.box === undefined);
 }
 
-/** How many new words today's session would actually offer. */
-export function newWordsToday(state) {
-  const want = newWordsPerDay(state);
+/** Words first shown on `today` (they count against the daily new-word quota). */
+export function introducedOn(state, today) {
+  let n = 0;
+  for (const [id, p] of Object.entries(state.items)) if (p.added === today && data.wordById.has(id)) n++;
+  return n;
+}
+
+/**
+ * Unseen words for today's session, in order: current level first, then the
+ * previous level's leftovers. Already reduced by words introduced earlier today.
+ */
+export function newWordIdsToday(state, today) {
+  const want = Math.max(0, newWordsPerDay(state) - introducedOn(state, today));
   const lvl = state.level;
   const prev = LEVELS[LEVELS.indexOf(lvl) - 1];
-  const available = unseenWords(state, lvl).length + (prev ? unseenWords(state, prev).length : 0);
-  return Math.min(want, available);
+  const pool = [...unseenWords(state, lvl), ...(prev ? unseenWords(state, prev) : [])];
+  return pool.slice(0, want).map((w) => w.id);
+}
+
+/** How many new words today's session would actually offer. */
+export function newWordsToday(state, today) {
+  return newWordIdsToday(state, today).length;
+}
+
+/**
+ * Leitner update after an item is closed (BRIEF §5).
+ *   'first'   correct on the first attempt  → box + 1
+ *   'retyped' correct after retyping        → box stays
+ *   'wrong'   marked wrong after 3 failures → box 0
+ * Box 0 means "again in this session" (the session re-queues it); between sessions
+ * the shortest gap is one day, so box 0 is due tomorrow.
+ */
+export function applyOutcome(state, id, outcome, today) {
+  const p = (state.items[id] ??= { seen: 0, wrong: 0 });
+  const box = p.box ?? 0;
+  p.box = outcome === 'first' ? Math.min(box + 1, MAX_BOX) : outcome === 'wrong' ? 0 : box;
+  p.next_due = addDays(today, Math.max(1, INTERVALS[p.box]));
+  p.added ??= today;
+  p.last = today;
+  p.seen = (p.seen ?? 0) + 1;
+  return p;
 }
 
 /**

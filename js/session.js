@@ -1,12 +1,20 @@
 // Builds and runs a practice session (BRIEF §3 Üben, §5).
-// Step 2: words only — reviews due + new words. Sentences and the weak-spot drill
-// join in steps 4–5; Leitner box updates arrive in step 4.
+//
+// Daily session = reviews due (max 40, oldest first) + new words, each block shuffled.
+// Sentences and the weak-spot drill join in step 5.
+// After the daily session is finished, Start offers "Noch 10 Wörter": an extra round of
+// the learner's shakiest words that leaves the Leitner boxes alone.
+//
+// The running session lives in state.active and is saved after every answer, so
+// quitting (✕, closing the app) keeps everything answered so far and "Weiter" resumes.
 
 import { data, itemById, expectedAnswer } from './data.js';
 import { getState, saveState } from './store.js';
 import { check, itemContext } from './checker.js';
 import { dayKey, addDays } from './dates.js';
-import { dueIds, REVIEW_CAP, newWordsPerDay, unseenWords, LEVELS } from './srs.js';
+import { dueIds, REVIEW_CAP, newWordIdsToday, applyOutcome } from './srs.js';
+
+export const EXTRA_ITEMS = 10;
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -17,13 +25,36 @@ function shuffle(arr) {
   return a;
 }
 
-function newWordIds(state) {
-  const want = newWordsPerDay(state);
-  const lvl = state.level;
-  const prev = LEVELS[LEVELS.indexOf(lvl) - 1];
-  // Current level first; earlier-level leftovers only if the current level runs out.
-  const pool = [...unseenWords(state, lvl), ...(prev ? unseenWords(state, prev) : [])];
-  return pool.slice(0, want).map((w) => w.id);
+const entry = (id, kind) => ({ id, kind, requeue: false, tries: 0, result: null, firstOk: null });
+
+/** Today's session in progress (started today, not finished), or null. */
+export function pendingSession(state = getState(), today = dayKey()) {
+  const a = state.active;
+  return a && a.date === today && a.index < a.entries.length ? a : null;
+}
+
+export function dailyDone(state = getState(), today = dayKey()) {
+  return state.sessions.some((s) => s.date === today);
+}
+
+function buildDaily(state, today) {
+  const reviews = dueIds(state, today)
+    .filter((id) => data.wordById.has(id))
+    .slice(0, REVIEW_CAP);
+  const fresh = newWordIdsToday(state, today).filter((id) => !reviews.includes(id));
+  return [
+    ...shuffle(reviews).map((id) => entry(id, 'review')),
+    ...shuffle(fresh).map((id) => entry(id, 'new')),
+  ];
+}
+
+/** Extra round: seen words, most mistakes first, then lowest box. */
+function buildExtra(state) {
+  const seen = Object.entries(state.items)
+    .filter(([id, p]) => p.box !== undefined && data.wordById.has(id))
+    .map(([id, p]) => ({ id, wrong: p.wrong ?? 0, box: p.box, r: Math.random() }));
+  seen.sort((a, b) => b.wrong - a.wrong || a.box - b.box || a.r - b.r);
+  return shuffle(seen.slice(0, EXTRA_ITEMS)).map((x) => entry(x.id, 'review'));
 }
 
 let current = null;
@@ -32,29 +63,42 @@ export function activeSession() {
   return current;
 }
 
+/**
+ * Resume today's unfinished session, or build a new one (daily, or the extra round
+ * once the daily one is done). An empty session has no entries; the caller ignores it.
+ */
 export function startSession() {
   const state = getState();
   const today = dayKey();
-  const reviews = dueIds(state, today)
-    .filter((id) => data.wordById.has(id))
-    .slice(0, REVIEW_CAP);
-  const fresh = newWordIds(state).filter((id) => !reviews.includes(id));
-
-  const entries = [
-    ...shuffle(reviews).map((id) => ({ id, kind: 'review' })),
-    ...shuffle(fresh).map((id) => ({ id, kind: 'new' })),
-  ].map((e) => ({ ...e, tries: 0, result: null, firstOk: null }));
-
+  const pending = pendingSession(state, today);
+  if (pending) {
+    current = pending;
+    // Quit after an item was closed but before moving on: don't answer it twice.
+    while (current.index < current.entries.length && current.entries[current.index].result !== null) {
+      current.index++;
+    }
+    if (current.index < current.entries.length) {
+      saveState();
+      return current;
+    }
+    finishSession();
+  }
+  const extra = dailyDone(state, today);
   current = {
     date: today,
+    mode: extra ? 'extra' : 'daily',
     startedAt: Date.now(),
-    entries,
+    entries: extra ? buildExtra(state) : buildDaily(state, today),
     index: 0,
-    finished: false,
   };
+  if (current.entries.length) {
+    state.active = current;
+    saveState();
+  }
   return current;
 }
 
+/** Leave the session (✕ or navigation). It stays in state.active for "Weiter". */
 export function endSession() {
   current = null;
 }
@@ -68,7 +112,10 @@ export function currentItem() {
   return e ? itemById(e.id) : null;
 }
 
-/** Check the typed answer for the current item, record the attempt, return the result. */
+/**
+ * Check the typed answer for the current item and record the attempt.
+ * Returns the checker result plus `nth`: how many mistakes this word has had in total.
+ */
 export function submitAnswer(typed) {
   const item = currentItem();
   const result = check(typed, expectedAnswer(item), itemContext(item));
@@ -84,14 +131,38 @@ export function submitAnswer(typed) {
     first,
   });
   if (first) e.firstOk = result.ok;
-  if (!result.ok) e.tries++;
+  let nth = 0;
+  if (!result.ok) {
+    e.tries++;
+    const p = (state.items[e.id] ??= { seen: 0, wrong: 0 });
+    p.wrong = (p.wrong ?? 0) + 1;
+    nth = p.wrong;
+  }
   saveState();
-  return result;
+  return { ...result, nth };
 }
 
-/** Close the current item: 'right' (solved) or 'wrong' (given up after 3 misses). */
+/**
+ * Close the current item: 'right' (solved, maybe after retyping) or 'wrong' (given up
+ * after 3 misses). Updates the Leitner box; a wrong item comes back once at the end.
+ */
 export function closeEntry(result) {
-  currentEntry().result = result;
+  const state = getState();
+  const e = currentEntry();
+  e.result = result;
+  const today = current.date;
+  if (current.mode === 'extra') {
+    const p = (state.items[e.id] ??= { seen: 0, wrong: 0 });
+    p.seen = (p.seen ?? 0) + 1;
+    p.last = today;
+  } else {
+    const outcome = result === 'wrong' ? 'wrong' : e.firstOk ? 'first' : 'retyped';
+    applyOutcome(state, e.id, outcome, today);
+    if (result === 'wrong' && !e.requeue) {
+      current.entries.push({ ...entry(e.id, e.kind), requeue: true });
+    }
+  }
+  saveState();
 }
 
 /** Move on. Returns false when the session is over. */
@@ -101,16 +172,18 @@ export function advance() {
     finishSession();
     return false;
   }
+  saveState();
   return true;
 }
 
 function finishSession() {
   const state = getState();
   const s = current;
-  s.finished = true;
-  const items = s.entries.length;
-  const correct = s.entries.filter((e) => e.result === 'right').length;
-  const firsttry = s.entries.filter((e) => e.firstOk).length;
+  // Counts are per item: a re-queued second pass doesn't count twice.
+  const firstPass = s.entries.filter((e) => !e.requeue);
+  const items = firstPass.length;
+  const correct = firstPass.filter((e) => e.result === 'right').length;
+  const firsttry = firstPass.filter((e) => e.firstOk).length;
   state.sessions.push({
     date: s.date,
     items,
@@ -119,6 +192,7 @@ function finishSession() {
     level: state.level,
     minutes: Math.max(1, Math.round((Date.now() - s.startedAt) / 60000)),
   });
+  state.active = null;
 
   // Streak: consecutive days with a finished session.
   const st = state.streak;
@@ -128,7 +202,14 @@ function finishSession() {
     st.best = Math.max(Number(st.best) || 0, st.current);
   }
   saveState();
-  s.summary = { items, correct, firsttry, mistakes: items - firsttry, streak: st.current };
+  s.summary = {
+    items,
+    correct,
+    firsttry,
+    mistakes: items - firsttry,
+    pct: items ? Math.round((correct / items) * 100) : 0,
+    streak: st.current,
+  };
 }
 
 export { expectedAnswer };

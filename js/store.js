@@ -1,5 +1,5 @@
 // Progress in localStorage under one key (BRIEF §8).
-// Export/import arrive in build step 6; migrate() is the hook for future versions.
+// migrate() is the hook for future versions.
 
 export const STORAGE_KEY = 'german-spelling/v1';
 export const VERSION = 1;
@@ -27,8 +27,11 @@ export function defaultState() {
     sessions: [],
     level: 'A1',
     streak: { current: 0, best: 0, last: null },
+    active: null,         // the session in progress, so "Weiter" can resume it
   };
 }
+
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 
 /** Bring any stored object up to the current shape. */
 export function migrate(raw) {
@@ -45,6 +48,7 @@ export function migrate(raw) {
     items: raw.items ?? {},
     attempts: Array.isArray(raw.attempts) ? raw.attempts : [],
     sessions: Array.isArray(raw.sessions) ? raw.sessions : [],
+    active: isObj(raw.active) && Array.isArray(raw.active.entries) ? raw.active : null,
   };
 }
 
@@ -96,8 +100,6 @@ export function exportFile() {
   const name = `rechtschreibung-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
   return new File([JSON.stringify(s, null, 1)], name, { type: 'application/json' });
 }
-
-const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 
 /** Validate an exported file's text. Throws with a reason if it isn't ours. */
 export function parseImport(text) {

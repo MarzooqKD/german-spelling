@@ -11,9 +11,10 @@ import { initSpeech, stopSpeech } from './speech.js';
 import { startSession, endSession } from './session.js';
 import { renderHome } from './views/home.js';
 import { renderStub } from './views/stub.js';
-import { renderPracticeLanding, renderSummary } from './views/practice.js';
+import { renderPracticeLanding, openSummarySheet } from './views/practice.js';
 import { mountDrill, unmountDrill, drillMounted } from './views/drill.js';
-import { openSettingsSheet, closeSheet } from './views/settings.js';
+import { openSettingsSheet } from './views/settings.js';
+import { dropSheet } from './views/sheet.js';
 
 const DEMO = new URLSearchParams(location.search).has('demo');
 
@@ -26,8 +27,6 @@ const TABS = [
 
 const view = document.getElementById('view');
 const tabbar = document.getElementById('tabbar');
-
-let pendingSummary = null;
 
 function parseHash() {
   const raw = location.hash.replace(/^#\/?/, '');
@@ -62,8 +61,7 @@ function startPractice() {
     endSession();
     return;
   }
-  closeSheet();
-  pendingSummary = null;
+  dropSheet();
   tabbar.hidden = true;
   view.classList.add('is-drill');
   mountDrill(view, { onDone: onDrillDone });
@@ -71,18 +69,18 @@ function startPractice() {
 }
 
 function onDrillDone(summary) {
-  view.classList.remove('is-drill');
-  pendingSummary = summary;
-  if (summary) render();
+  if (summary) openSummarySheet(summary, { onHome: () => navigate('heute') });
   else navigate('heute');
 }
 
 function render() {
-  closeSheet();
+  dropSheet();
+  view.classList.remove('is-drill');
   const { route } = parseHash();
 
   // A running drill owns the screen; the hash change it caused must not re-render it.
   if (route === 'ueben' && drillMounted()) {
+    view.classList.add('is-drill');
     tabbar.hidden = true;
     return;
   }
@@ -91,19 +89,7 @@ function render() {
     stopSpeech();
     endSession();
     unmountDrill();
-    view.classList.remove('is-drill');
   }
-
-  if (route === 'ueben' && pendingSummary) {
-    const sum = pendingSummary;
-    tabbar.hidden = true;
-    renderSummary(view, sum, {
-      onHome: () => { pendingSummary = null; navigate('heute'); },
-    });
-    window.scrollTo(0, 0);
-    return;
-  }
-  pendingSummary = null;
 
   renderTabbar(route);
   switch (route) {

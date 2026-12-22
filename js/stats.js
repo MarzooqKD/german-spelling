@@ -3,6 +3,7 @@
 import { data, itemById, isSentenceId, expectedAnswer } from './data.js';
 import { check, itemContext } from './checker.js';
 import { addDays, dayKey, weekKeys } from './dates.js';
+import { pendingSession } from './session.js';
 import { nextLevel, reviewsDueToday, newWordsToday, rollingAccuracy, LEVEL_UP_ACCURACY } from './srs.js';
 
 // Letter badge per mistake type (design/Mistakes.html style).
@@ -121,14 +122,25 @@ export function buildHomeModel(state, now = new Date()) {
   const sessionDays = new Set(state.sessions.map((s) => s.date));
 
   // Session card
-  const reviews = reviewsDueToday(state, today);
-  const newWords = newWordsToday(state);
-  const sentences = state.settings.sentences;
   const weak = weakestType(state.attempts);
-  const drillItems = weak ? 10 : 0;
-  const seconds = (reviews + newWords + drillItems) * 20 + sentences * 40;
+  const pending = pendingSession(state, today);
   const todaySessions = state.sessions.filter((s) => s.date === today);
   const done = todaySessions.length > 0;
+  let reviews, newWords, sentences, drillItems;
+  if (pending) {
+    // Resuming: what is left of the session that was started.
+    const left = pending.entries.slice(pending.index).filter((e) => e.result === null && !e.requeue);
+    reviews = left.filter((e) => e.kind === 'review').length;
+    newWords = left.filter((e) => e.kind === 'new').length;
+    sentences = 0;
+    drillItems = 0;
+  } else {
+    reviews = reviewsDueToday(state, today);
+    newWords = newWordsToday(state, today);
+    sentences = state.settings.sentences;
+    drillItems = weak ? 10 : 0;
+  }
+  const seconds = (reviews + newWords + drillItems) * 20 + sentences * 40;
   const sum = (arr, k) => arr.reduce((n, s) => n + (s[k] ?? 0), 0);
   const todayItems = sum(todaySessions, 'items');
 
@@ -167,6 +179,7 @@ export function buildHomeModel(state, now = new Date()) {
       reviews, newWords, sentences,
       minutes: Math.max(1, Math.round(seconds / 60)),
       done,
+      pending: !!pending,
       donePct: done && todayItems ? Math.round((sum(todaySessions, 'correct') / todayItems) * 100) : null,
     },
     streak: {

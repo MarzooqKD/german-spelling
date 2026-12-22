@@ -1,23 +1,14 @@
-// Einstellungen sheet. Step 2: progress export / import / reset and the tips.
+// Einstellungen sheet: progress export / import / reset and the tips.
 // Voice, rates, counts, level and reminder arrive in step 6.
 
-import { t, tx, esc, gloss } from '../i18n.js';
-import { icons } from '../icons.js';
+import { t, tx, gloss } from '../i18n.js';
+import { openSheet } from './sheet.js';
 import { exportFile, parseImport, replaceState, resetState } from '../store.js';
 
-let sheetCleanup = null;
-
 export function openSettingsSheet({ onChange }) {
-  closeSheet();
-  const host = document.getElementById('sheet-root');
-  host.innerHTML = `
-    <div class="sheet-backdrop">
-      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-        <div class="sheet-head">
-          <h2 id="sheet-title" data-gloss="${esc(gloss('settings.title'))}">${esc(t('settings.title'))}</h2>
-          <button type="button" class="icon-btn" data-close aria-label="${esc(t('common.close'))}">${icons.close}</button>
-        </div>
-
+  const { root, close } = openSheet({
+    title: 'settings.title',
+    body: `
         <section class="card settings-group">
           <button type="button" class="settings-row" data-action="export">${tx('settings.export')}</button>
           <button type="button" class="settings-row" data-action="import">${tx('settings.import')}</button>
@@ -27,13 +18,10 @@ export function openSettingsSheet({ onChange }) {
         <p class="settings-msg" data-el="msg" role="status" hidden></p>
 
         ${tx('settings.autocorrect', {}, 'p', 'class="settings-note"')}
-        ${tx('settings.install', {}, 'p', 'class="settings-note"')}
-      </div>
-    </div>`;
+        ${tx('settings.install', {}, 'p', 'class="settings-note"')}`,
+  });
 
-  const q = (sel) => host.querySelector(sel);
-  const backdrop = q('.sheet-backdrop');
-  const closeBtn = q('[data-close]');
+  const q = (sel) => root.querySelector(sel);
   const fileInput = q('[data-el="file"]');
   const msg = q('[data-el="msg"]');
 
@@ -43,17 +31,6 @@ export function openSettingsSheet({ onChange }) {
     msg.className = `settings-msg ${cls}`;
     msg.hidden = false;
   };
-
-  const close = () => {
-    host.innerHTML = '';
-    document.removeEventListener('keydown', onKey);
-    sheetCleanup = null;
-  };
-  const onKey = (e) => { if (e.key === 'Escape') close(); };
-  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
-  closeBtn.addEventListener('click', close);
-  document.addEventListener('keydown', onKey);
-  sheetCleanup = close;
 
   // Export: the share sheet on iOS (→ "In Dateien sichern"), a plain download elsewhere.
   // Built synchronously so the share call stays inside the tap.
@@ -94,7 +71,7 @@ export function openSettingsSheet({ onChange }) {
     onChange();
   });
 
-  closeBtn.focus();
+  q('[data-close]').focus();
 }
 
 function download(file) {
@@ -106,8 +83,4 @@ function download(file) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
-}
-
-export function closeSheet() {
-  sheetCleanup?.();
 }

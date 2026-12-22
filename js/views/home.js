@@ -3,6 +3,7 @@
 import { t, tx, gloss, esc } from '../i18n.js';
 import { formatLongDate, partOfDay } from '../dates.js';
 import { icons } from '../icons.js';
+import { startLabel } from './practice.js';
 
 const segsHTML = (segs) =>
   segs.map((s) => (s.wrong ? `<u>${esc(s.text)}</u>` : esc(s.text))).join('');
@@ -25,7 +26,7 @@ function sessionCard(s) {
          ${stat(s.sentences, 'home.sentences')}
        </div>`;
 
-  const label = s.done ? tx('home.drill', { n: 10 }) : tx('home.start');
+  const label = startLabel(s);
 
   return `
     <section class="card session-card">

@@ -72,6 +72,65 @@ export function getState() {
   return state ?? loadState();
 }
 
+/**
+ * Ask the browser to keep our storage instead of clearing it under pressure or after
+ * a period of non-use. Safari grants this to Home Screen apps; elsewhere it may be
+ * declined, which is harmless. Returns the resulting persisted flag (or null).
+ */
+export async function requestPersist() {
+  try {
+    if (!navigator.storage?.persist) return null;
+    if (await navigator.storage.persisted()) return true;
+    return await navigator.storage.persist();
+  } catch (err) {
+    console.warn('store: persist() failed', err);
+    return null;
+  }
+}
+
+/** The whole state as a .json File, named by local date. */
+export function exportFile() {
+  const s = getState();
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const name = `rechtschreibung-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+  return new File([JSON.stringify(s, null, 1)], name, { type: 'application/json' });
+}
+
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+
+/** Validate an exported file's text. Throws with a reason if it isn't ours. */
+export function parseImport(text) {
+  let raw;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    throw new Error('not JSON');
+  }
+  if (!isObj(raw)) throw new Error('not an object');
+  if (raw.version !== VERSION) throw new Error(`version ${raw.version}`);
+  if (!isObj(raw.settings)) throw new Error('settings');
+  if (!isObj(raw.items)) throw new Error('items');
+  if (!Array.isArray(raw.attempts)) throw new Error('attempts');
+  if (!Array.isArray(raw.sessions)) throw new Error('sessions');
+  if (!isObj(raw.streak)) throw new Error('streak');
+  if (!['A1', 'A2', 'B1', 'B2'].includes(raw.level)) throw new Error('level');
+  return migrate(raw);
+}
+
+export function replaceState(next) {
+  state = next;
+  saveState();
+}
+
+export function resetState() {
+  state = defaultState();
+  if (persist) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+  }
+  saveState();
+}
+
 export function saveState() {
   if (!persist || !state) return;
   if (state.attempts.length > MAX_ATTEMPTS) {

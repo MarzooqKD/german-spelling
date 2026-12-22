@@ -4,11 +4,18 @@
 let strings = {};
 let meta = {};
 
+// Strings the app needs that data/ui_strings.json doesn't have yet. data/ is kept
+// untouched for now; move these into ui_strings.json when that file is next edited.
+// Keys in ui_strings.json always win.
+const PENDING_STRINGS = {
+  'settings.import.invalid': ['Diese Datei ist kein gültiger Fortschritt.', 'This file is not valid progress.'],
+};
+
 export async function loadStrings() {
   const res = await fetch('data/ui_strings.json');
   if (!res.ok) throw new Error(`ui_strings.json: HTTP ${res.status}`);
   const json = await res.json();
-  strings = json.strings;
+  strings = { ...PENDING_STRINGS, ...json.strings };
   meta = json.meta;
 }
 

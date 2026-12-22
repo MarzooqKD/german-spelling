@@ -1,0 +1,321 @@
+# level B1 — word|plural|english|topic
+# Behörden & Formulare
+die Behörde|die Behörden|public authority|Behörde
+die Ausländerbehörde|die Ausländerbehörden|foreigners' office|Behörde
+die Aufenthaltserlaubnis|die Aufenthaltserlaubnisse|residence permit|Behörde
+der Aufenthaltstitel|die Aufenthaltstitel|residence title|Behörde
+die Verlängerung|die Verlängerungen|extension|Behörde
+der Antrag|die Anträge|application|Behörde
+das Formular|die Formulare|form|Behörde
+die Unterschrift|die Unterschriften|signature|Behörde
+die Bescheinigung|die Bescheinigungen|certificate|Behörde
+der Nachweis|die Nachweise|proof|Behörde
+die Unterlagen||documents|Behörde
+die Kopie|die Kopien|copy|Behörde
+das Original|die Originale|original|Behörde
+die Beglaubigung|die Beglaubigungen|certification|Behörde
+die Frist|die Fristen|deadline|Behörde
+die Gebühr|die Gebühren|fee|Behörde
+der Bescheid|die Bescheide|official decision|Behörde
+die Vorladung|die Vorladungen|summons|Behörde
+die Zuständigkeit|die Zuständigkeiten|responsibility (official)|Behörde
+der Sachbearbeiter|die Sachbearbeiter|case worker|Behörde
+die Staatsangehörigkeit|die Staatsangehörigkeiten|nationality|Behörde
+der Familienstand||marital status|Behörde
+das Geburtsdatum|die Geburtsdaten|date of birth|Behörde
+der Geburtsort|die Geburtsorte|place of birth|Behörde
+der Wohnsitz|die Wohnsitze|place of residence|Behörde
+die Steuernummer|die Steuernummern|tax number|Behörde
+die Steuererklärung|die Steuererklärungen|tax return|Behörde
+die Rentenversicherung|die Rentenversicherungen|pension insurance|Behörde
+die Krankenversicherung|die Krankenversicherungen|health insurance|Behörde
+die Haftpflichtversicherung|die Haftpflichtversicherungen|liability insurance|Behörde
+der Rundfunkbeitrag|die Rundfunkbeiträge|broadcasting fee|Behörde
+das Kindergeld||child benefit|Behörde
+das Arbeitsamt|die Arbeitsämter|employment office|Behörde
+die Agentur für Arbeit||Federal Employment Agency|Behörde
+beantragen||to apply for|Behörde
+einreichen||to submit|Behörde
+ausfüllen||to fill in|Behörde
+unterschreiben||to sign|Behörde
+vorlegen||to present (documents)|Behörde
+bestätigen||to confirm|Behörde
+ablehnen||to reject|Behörde
+genehmigen||to approve|Behörde
+verlängern||to extend|Behörde
+nachreichen||to submit later|Behörde
+sich erkundigen||to enquire|Behörde
+zuständig||responsible (official)|Behörde
+gültig||valid|Behörde
+ungültig||invalid|Behörde
+vollständig||complete|Behörde
+erforderlich||required|Behörde
+# Briefe & E-Mails
+der Betreff|die Betreffs|subject line|Brief
+die Anrede|die Anreden|salutation|Brief
+der Gruß|die Grüße|greeting|Brief
+die Mitteilung|die Mitteilungen|notice|Brief
+die Anfrage|die Anfragen|enquiry|Brief
+die Beschwerde|die Beschwerden|complaint|Brief
+die Bitte|die Bitten|request|Brief
+die Bestätigung|die Bestätigungen|confirmation|Brief
+die Absage|die Absagen|cancellation / rejection|Brief
+die Zusage|die Zusagen|acceptance|Brief
+der Anhang|die Anhänge|attachment|Brief
+die Rückmeldung|die Rückmeldungen|feedback / reply|Brief
+die Kündigung|die Kündigungen|notice of termination|Brief
+die Mahnung|die Mahnungen|reminder (payment)|Brief
+die Rechnungsnummer|die Rechnungsnummern|invoice number|Brief
+die Kundennummer|die Kundennummern|customer number|Brief
+der Vertrag|die Verträge|contract|Brief
+die Vereinbarung|die Vereinbarungen|agreement|Brief
+sehr geehrte||dear (formal, f)|Brief
+sehr geehrter||dear (formal, m)|Brief
+mit freundlichen Grüßen||kind regards|Brief
+hiermit||herewith|Brief
+bezüglich||regarding|Brief
+anbei||enclosed|Brief
+im Voraus||in advance|Brief
+sich melden||to get in touch|Brief
+mitteilen||to inform|Brief
+sich beschweren||to complain|Brief
+absagen||to cancel|Brief
+zusagen||to accept|Brief
+verschieben||to postpone|Brief
+sich bedanken||to thank|Brief
+# Geld & Bank
+das Konto|die Konten|account|Bank
+das Girokonto|die Girokonten|current account|Bank
+die Kontonummer|die Kontonummern|account number|Bank
+die Überweisung|die Überweisungen|bank transfer|Bank
+der Dauerauftrag|die Daueraufträge|standing order|Bank
+die Lastschrift|die Lastschriften|direct debit|Bank
+der Kontoauszug|die Kontoauszüge|bank statement|Bank
+die Gebühren||fees|Bank
+die Zinsen||interest|Bank
+der Kredit|die Kredite|loan|Bank
+die Schulden||debts|Bank
+das Bargeld||cash|Bank
+der Geldautomat|die Geldautomaten|cash machine|Bank
+die Geheimzahl|die Geheimzahlen|PIN|Bank
+die Ausgabe|die Ausgaben|expense|Bank
+die Einnahme|die Einnahmen|income|Bank
+das Einkommen|die Einkommen|income|Bank
+der Betrag|die Beträge|amount|Bank
+die Währung|die Währungen|currency|Bank
+überweisen||to transfer|Bank
+abheben||to withdraw|Bank
+einzahlen||to deposit|Bank
+eröffnen||to open (account)|Bank
+sich leisten||to afford|Bank
+# Arbeitswelt
+die Qualifikation|die Qualifikationen|qualification|Arbeit
+die Anerkennung|die Anerkennungen|recognition|Arbeit
+das Zeugnis|die Zeugnisse|certificate / reference|Arbeit
+der Abschluss|die Abschlüsse|degree / qualification|Arbeit
+die Weiterbildung|die Weiterbildungen|further training|Arbeit
+die Teilzeit||part-time|Arbeit
+die Vollzeit||full-time|Arbeit
+die Probezeit|die Probezeiten|probation period|Arbeit
+die Kündigungsfrist|die Kündigungsfristen|notice period|Arbeit
+die Gehaltsabrechnung|die Gehaltsabrechnungen|payslip|Arbeit
+das Bruttogehalt|die Bruttogehälter|gross salary|Arbeit
+das Nettogehalt|die Nettogehälter|net salary|Arbeit
+die Arbeitszeit|die Arbeitszeiten|working hours|Arbeit
+die Gleitzeit||flexitime|Arbeit
+das Homeoffice||working from home|Arbeit
+der Betriebsrat|die Betriebsräte|works council|Arbeit
+die Gewerkschaft|die Gewerkschaften|trade union|Arbeit
+der Vorgesetzte|die Vorgesetzten|superior|Arbeit
+die Abteilung|die Abteilungen|department|Arbeit
+die Zusammenarbeit||cooperation|Arbeit
+der Termin|die Termine|appointment|Arbeit
+die Dienstreise|die Dienstreisen|business trip|Arbeit
+das Protokoll|die Protokolle|minutes|Arbeit
+die Präsentation|die Präsentationen|presentation|Arbeit
+der Vorschlag|die Vorschläge|suggestion|Arbeit
+die Entscheidung|die Entscheidungen|decision|Arbeit
+die Lösung|die Lösungen|solution|Arbeit
+das Ergebnis|die Ergebnisse|result|Arbeit
+der Erfolg|die Erfolge|success|Arbeit
+der Misserfolg|die Misserfolge|failure|Arbeit
+die Herausforderung|die Herausforderungen|challenge|Arbeit
+die Voraussetzung|die Voraussetzungen|prerequisite|Arbeit
+der Zeitdruck||time pressure|Arbeit
+selbstständig||self-employed / independent|Arbeit
+zuverlässig||reliable|Arbeit
+verantwortlich||responsible|Arbeit
+flexibel||flexible|Arbeit
+erfolgreich||successful|Arbeit
+anstrengend||exhausting|Arbeit
+abwechslungsreich||varied|Arbeit
+sich einarbeiten||to settle into a job|Arbeit
+übernehmen||to take over|Arbeit
+erledigen||to deal with|Arbeit
+entscheiden||to decide|Arbeit
+vorschlagen||to suggest|Arbeit
+sich durchsetzen||to assert oneself|Arbeit
+# Gesellschaft & Medien
+die Gesellschaft|die Gesellschaften|society|Gesellschaft
+die Bevölkerung||population|Gesellschaft
+die Regierung|die Regierungen|government|Gesellschaft
+die Wahl|die Wahlen|election|Gesellschaft
+die Demokratie|die Demokratien|democracy|Gesellschaft
+das Gesetz|die Gesetze|law|Gesellschaft
+das Recht|die Rechte|right / law|Gesellschaft
+die Pflicht|die Pflichten|duty|Gesellschaft
+die Gleichberechtigung||equal rights|Gesellschaft
+die Integration||integration|Gesellschaft
+die Umwelt||environment|Gesellschaft
+der Klimawandel||climate change|Gesellschaft
+der Umweltschutz||environmental protection|Gesellschaft
+die Nachhaltigkeit||sustainability|Gesellschaft
+die Verschmutzung||pollution|Gesellschaft
+die Wirtschaft||economy|Gesellschaft
+die Arbeitslosigkeit||unemployment|Gesellschaft
+die Zeitung|die Zeitungen|newspaper|Medien
+die Zeitschrift|die Zeitschriften|magazine|Medien
+der Artikel|die Artikel|article|Medien
+die Schlagzeile|die Schlagzeilen|headline|Medien
+der Bericht|die Berichte|report|Medien
+die Sendung|die Sendungen|programme|Medien
+der Zuschauer|die Zuschauer|viewer|Medien
+die Werbung||advertising|Medien
+das Netzwerk|die Netzwerke|network|Medien
+der Datenschutz||data protection|Medien
+das Passwort|die Passwörter|password|Medien
+die Öffentlichkeit||public|Medien
+öffentlich||public|Gesellschaft
+privat||private|Gesellschaft
+gesellschaftlich||social|Gesellschaft
+politisch||political|Gesellschaft
+wirtschaftlich||economic|Gesellschaft
+umweltfreundlich||eco-friendly|Gesellschaft
+# Beschreiben & Argumentieren
+der Vorteil|die Vorteile|advantage|Argumentieren
+der Nachteil|die Nachteile|disadvantage|Argumentieren
+der Grund|die Gründe|reason|Argumentieren
+die Ursache|die Ursachen|cause|Argumentieren
+die Folge|die Folgen|consequence|Argumentieren
+der Unterschied|die Unterschiede|difference|Argumentieren
+die Gemeinsamkeit|die Gemeinsamkeiten|similarity|Argumentieren
+die Möglichkeit|die Möglichkeiten|possibility|Argumentieren
+der Zusammenhang|die Zusammenhänge|connection|Argumentieren
+die Bedeutung|die Bedeutungen|meaning|Argumentieren
+der Eindruck|die Eindrücke|impression|Argumentieren
+die Erwartung|die Erwartungen|expectation|Argumentieren
+die Enttäuschung|die Enttäuschungen|disappointment|Argumentieren
+das Vertrauen||trust|Argumentieren
+die Geduld||patience|Argumentieren
+die Ehrlichkeit||honesty|Argumentieren
+die Freundschaft|die Freundschaften|friendship|Argumentieren
+die Beziehung|die Beziehungen|relationship|Argumentieren
+einerseits||on the one hand|Argumentieren
+andererseits||on the other hand|Argumentieren
+allerdings||however|Argumentieren
+jedoch||however|Argumentieren
+obwohl||although|Argumentieren
+damit||so that|Argumentieren
+sodass||so that|Argumentieren
+nachdem||after|Argumentieren
+bevor||before|Argumentieren
+seitdem||since then|Argumentieren
+inzwischen||meanwhile|Argumentieren
+wahrscheinlich||probably|Argumentieren
+tatsächlich||indeed|Argumentieren
+hauptsächlich||mainly|Argumentieren
+grundsätzlich||in principle|Argumentieren
+selbstverständlich||of course|Argumentieren
+beziehungsweise||or rather|Argumentieren
+insbesondere||in particular|Argumentieren
+meiner Meinung nach||in my opinion|Argumentieren
+zum Beispiel||for example|Argumentieren
+im Gegenteil||on the contrary|Argumentieren
+# Adjektive mit schwieriger Schreibung
+interessant||interesting|Adjektive
+intelligent||intelligent|Adjektive
+tolerant||tolerant|Adjektive
+aggressiv||aggressive|Adjektive
+attraktiv||attractive|Adjektive
+effektiv||effective|Adjektive
+kreativ||creative|Adjektive
+aktuell||current|Adjektive
+professionell||professional|Adjektive
+offiziell||official|Adjektive
+individuell||individual|Adjektive
+traditionell||traditional|Adjektive
+modern||modern|Adjektive
+typisch||typical|Adjektive
+praktisch||practical|Adjektive
+automatisch||automatic|Adjektive
+elektrisch||electric|Adjektive
+nämlich||namely|Adjektive
+ziemlich||quite|Adjektive
+nützlich||useful|Adjektive
+rechtzeitig||in time|Adjektive
+gleichzeitig||at the same time|Adjektive
+regelmäßig||regular|Adjektive
+mäßig||moderate|Adjektive
+riesig||huge|Adjektive
+winzig||tiny|Adjektive
+eifersüchtig||jealous|Adjektive
+geduldig||patient|Adjektive
+schüchtern||shy|Adjektive
+nervös||nervous|Adjektive
+seriös||serious / reputable|Adjektive
+# Nomen mit Fugenelementen & Komposita
+der Geburtstagskuchen|die Geburtstagskuchen|birthday cake|Komposita
+die Arbeitserlaubnis|die Arbeitserlaubnisse|work permit|Komposita
+das Lieblingsessen|die Lieblingsessen|favourite food|Komposita
+die Lebensmittel||groceries|Komposita
+der Lebensmittelladen|die Lebensmittelläden|grocery shop|Komposita
+die Verkehrsmittel||means of transport|Komposita
+die Sicherheitskontrolle|die Sicherheitskontrollen|security check|Komposita
+die Geschwindigkeitsbegrenzung|die Geschwindigkeitsbegrenzungen|speed limit|Komposita
+die Freundschaftsanfrage|die Freundschaftsanfragen|friend request|Komposita
+das Hochzeitsgeschenk|die Hochzeitsgeschenke|wedding present|Komposita
+die Wohnungssuche||flat hunting|Komposita
+der Wohnungsmarkt|die Wohnungsmärkte|housing market|Komposita
+die Wohnungsbesichtigung|die Wohnungsbesichtigungen|flat viewing|Komposita
+der Schlüsseldienst|die Schlüsseldienste|locksmith service|Komposita
+die Straßenbahnhaltestelle|die Straßenbahnhaltestellen|tram stop|Komposita
+die Weihnachtsferien||Christmas holidays|Komposita
+die Sommerferien||summer holidays|Komposita
+die Hausaufgabenbetreuung||homework supervision|Komposita
+der Fußgängerüberweg|die Fußgängerüberwege|pedestrian crossing|Komposita
+die Fußgängerzone|die Fußgängerzonen|pedestrian zone|Komposita
+# Verben
+sich gewöhnen||to get used to|Verben
+sich kümmern||to take care of|Verben
+sich verlassen||to rely on|Verben
+sich vorstellen||to introduce oneself / imagine|Verben
+sich beteiligen||to participate|Verben
+sich informieren||to inform oneself|Verben
+sich engagieren||to get involved|Verben
+sich verabschieden||to say goodbye|Verben
+sich bemühen||to make an effort|Verben
+sich lohnen||to be worth it|Verben
+beeinflussen||to influence|Verben
+beschließen||to decide|Verben
+beschreiben||to describe|Verben
+begründen||to justify|Verben
+behaupten||to claim|Verben
+bezweifeln||to doubt|Verben
+betonen||to emphasise|Verben
+berücksichtigen||to take into account|Verben
+ermöglichen||to make possible|Verben
+erreichen||to reach / achieve|Verben
+erfahren||to find out|Verben
+erwarten||to expect|Verben
+verändern||to change|Verben
+verbessern||to improve|Verben
+vermeiden||to avoid|Verben
+verzichten||to do without|Verben
+unterstützen||to support|Verben
+unterscheiden||to distinguish|Verben
+zusammenfassen||to summarise|Verben
+feststellen||to establish|Verben
+stattfinden||to take place|Verben
+weitermachen||to carry on|Verben
+nachdenken||to reflect|Verben
+zuhören||to listen|Verben

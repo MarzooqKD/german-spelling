@@ -1,0 +1,347 @@
+# level A2 — word|plural|english|topic
+# Alltag & Haushalt
+der Alltag||everyday life|Alltag
+die Gewohnheit|die Gewohnheiten|habit|Alltag
+der Haushalt|die Haushalte|household|Alltag
+die Hausarbeit|die Hausarbeiten|housework|Alltag
+die Wäsche||laundry|Alltag
+der Staubsauger|die Staubsauger|vacuum cleaner|Alltag
+das Geschirr||dishes|Alltag
+die Spülmaschine|die Spülmaschinen|dishwasher|Alltag
+der Mülleimer|die Mülleimer|bin|Alltag
+die Mülltrennung||waste separation|Alltag
+der Gelbe Sack|die Gelben Säcke|yellow recycling bag|Alltag
+das Pfand||deposit (bottles)|Alltag
+der Wecker|die Wecker|alarm clock|Alltag
+die Zahnbürste|die Zahnbürsten|toothbrush|Alltag
+das Handtuch|die Handtücher|towel|Alltag
+die Seife|die Seifen|soap|Alltag
+der Kalender|die Kalender|calendar|Alltag
+die Verabredung|die Verabredungen|arrangement to meet|Alltag
+aufräumen||to tidy up|Alltag
+putzen||to clean|Alltag
+waschen||to wash|Alltag
+spülen||to rinse / wash up|Alltag
+bügeln||to iron|Alltag
+sich beeilen||to hurry|Alltag
+sich ausruhen||to rest|Alltag
+sich anziehen||to get dressed|Alltag
+sich duschen||to shower|Alltag
+abholen||to pick up|Alltag
+wegwerfen||to throw away|Alltag
+# Wohnen & Umzug
+der Umzug|die Umzüge|move (house)|Wohnen
+die Kaution|die Kautionen|deposit|Wohnen
+der Mietvertrag|die Mietverträge|rental contract|Wohnen
+die Nebenkosten||utility costs|Wohnen
+die Wohngemeinschaft|die Wohngemeinschaften|shared flat|Wohnen
+das Möbelstück|die Möbelstücke|piece of furniture|Wohnen
+die Möbel||furniture|Wohnen
+der Teppich|die Teppiche|carpet|Wohnen
+der Vorhang|die Vorhänge|curtain|Wohnen
+das Regal|die Regale|shelf|Wohnen
+die Schublade|die Schubladen|drawer|Wohnen
+die Steckdose|die Steckdosen|socket|Wohnen
+der Aufzug|die Aufzüge|lift|Wohnen
+die Klingel|die Klingeln|doorbell|Wohnen
+der Briefkasten|die Briefkästen|letterbox|Wohnen
+die Hausordnung|die Hausordnungen|house rules|Wohnen
+die Ruhezeit|die Ruhezeiten|quiet hours|Wohnen
+der Hausmeister|die Hausmeister|caretaker|Wohnen
+die Anmeldung|die Anmeldungen|registration|Wohnen
+das Bürgeramt|die Bürgerämter|citizens' office|Wohnen
+die Meldebescheinigung|die Meldebescheinigungen|registration certificate|Wohnen
+umziehen||to move house|Wohnen
+einziehen||to move in|Wohnen
+ausziehen||to move out|Wohnen
+renovieren||to renovate|Wohnen
+kündigen||to give notice|Wohnen
+# Einkaufen & Dienstleistungen
+die Einkaufsliste|die Einkaufslisten|shopping list|Einkaufen
+der Einkaufswagen|die Einkaufswagen|shopping trolley|Einkaufen
+die Packung|die Packungen|packet|Einkaufen
+die Dose|die Dosen|tin|Einkaufen
+das Kilo|die Kilos|kilo|Einkaufen
+das Gramm|die Gramm|gram|Einkaufen
+der Liter|die Liter|litre|Einkaufen
+das Stück|die Stücke|piece|Einkaufen
+die Hälfte|die Hälften|half|Einkaufen
+der Rabatt|die Rabatte|discount|Einkaufen
+der Umtausch||exchange (goods)|Einkaufen
+die Garantie|die Garantien|guarantee|Einkaufen
+die Lieferung|die Lieferungen|delivery|Einkaufen
+die Bestellung|die Bestellungen|order|Einkaufen
+der Kundendienst||customer service|Einkaufen
+die Öffnungszeiten||opening hours|Einkaufen
+der Friseur|die Friseure|hairdresser|Einkaufen
+die Reinigung|die Reinigungen|dry cleaner|Einkaufen
+die Drogerie|die Drogerien|drugstore|Einkaufen
+der Kiosk|die Kioske|kiosk|Einkaufen
+bestellen||to order|Einkaufen
+umtauschen||to exchange|Einkaufen
+zurückgeben||to return|Einkaufen
+anprobieren||to try on|Einkaufen
+vergleichen||to compare|Einkaufen
+sparen||to save (money)|Einkaufen
+# Gesundheit
+die Gesundheit||health|Gesundheit
+die Praxis|die Praxen|doctor's practice|Gesundheit
+die Sprechstunde|die Sprechstunden|consultation hours|Gesundheit
+das Wartezimmer|die Wartezimmer|waiting room|Gesundheit
+die Versichertenkarte|die Versichertenkarten|insurance card|Gesundheit
+die Überweisung|die Überweisungen|referral / bank transfer|Gesundheit
+die Untersuchung|die Untersuchungen|examination|Gesundheit
+die Verletzung|die Verletzungen|injury|Gesundheit
+die Allergie|die Allergien|allergy|Gesundheit
+der Husten||cough|Gesundheit
+der Schnupfen||runny nose|Gesundheit
+die Kopfschmerzen||headache|Gesundheit
+die Bauchschmerzen||stomach ache|Gesundheit
+die Spritze|die Spritzen|injection|Gesundheit
+die Salbe|die Salben|ointment|Gesundheit
+der Zahnarzt|die Zahnärzte|dentist|Gesundheit
+der Notruf|die Notrufe|emergency call|Gesundheit
+der Krankenwagen|die Krankenwagen|ambulance|Gesundheit
+die Krankmeldung|die Krankmeldungen|sick note|Gesundheit
+sich erholen||to recover|Gesundheit
+sich verletzen||to injure oneself|Gesundheit
+husten||to cough|Gesundheit
+niesen||to sneeze|Gesundheit
+schwitzen||to sweat|Gesundheit
+verschreiben||to prescribe|Gesundheit
+# Arbeit & Ausbildung
+die Ausbildung|die Ausbildungen|vocational training|Arbeit
+das Praktikum|die Praktika|internship|Arbeit
+die Bewerbung|die Bewerbungen|application|Arbeit
+der Lebenslauf|die Lebensläufe|CV|Arbeit
+das Vorstellungsgespräch|die Vorstellungsgespräche|job interview|Arbeit
+die Stelle|die Stellen|position|Arbeit
+der Arbeitgeber|die Arbeitgeber|employer|Arbeit
+der Arbeitnehmer|die Arbeitnehmer|employee|Arbeit
+der Arbeitsvertrag|die Arbeitsverträge|employment contract|Arbeit
+das Gehalt|die Gehälter|salary|Arbeit
+der Lohn|die Löhne|wage|Arbeit
+die Überstunde|die Überstunden|overtime hour|Arbeit
+die Schicht|die Schichten|shift|Arbeit
+der Feierabend|die Feierabende|end of work day|Arbeit
+der Urlaubstag|die Urlaubstage|day of leave|Arbeit
+die Besprechung|die Besprechungen|meeting|Arbeit
+die Aufgabe|die Aufgaben|task|Arbeit
+die Erfahrung|die Erfahrungen|experience|Arbeit
+die Kenntnisse||knowledge / skills|Arbeit
+die Fähigkeit|die Fähigkeiten|ability|Arbeit
+die Verantwortung|die Verantwortungen|responsibility|Arbeit
+der Minijob|die Minijobs|mini job|Arbeit
+die Steuer|die Steuern|tax|Arbeit
+die Sozialversicherung|die Sozialversicherungen|social insurance|Arbeit
+sich bewerben||to apply|Arbeit
+verdienen||to earn|Arbeit
+anfangen||to begin|Arbeit
+aufhören||to stop|Arbeit
+teilnehmen||to take part|Arbeit
+vorbereiten||to prepare|Arbeit
+erklären||to explain|Arbeit
+# Universität
+das Studium|die Studien|degree course|Universität
+das Semester|die Semester|semester|Universität
+die Vorlesung|die Vorlesungen|lecture|Universität
+das Seminar|die Seminare|seminar|Universität
+der Hörsaal|die Hörsäle|lecture hall|Universität
+die Mensa|die Mensen|canteen|Universität
+der Professor|die Professoren|professor|Universität
+die Professorin|die Professorinnen|professor (f)|Universität
+der Studiengang|die Studiengänge|degree programme|Universität
+der Studentenausweis|die Studentenausweise|student ID|Universität
+das Stipendium|die Stipendien|scholarship|Universität
+die Klausur|die Klausuren|written exam|Universität
+die Note|die Noten|grade|Universität
+die Anwesenheit||attendance|Universität
+das Wörterbuch|die Wörterbücher|dictionary|Universität
+die Übung|die Übungen|exercise|Universität
+die Erklärung|die Erklärungen|explanation|Universität
+der Fehler|die Fehler|mistake|Universität
+die Rechtschreibung||spelling|Universität
+die Grammatik||grammar|Universität
+die Aussprache||pronunciation|Universität
+wiederholen||to repeat|Universität
+üben||to practise|Universität
+bestehen||to pass (exam)|Universität
+durchfallen||to fail (exam)|Universität
+sich konzentrieren||to concentrate|Universität
+# Reisen & Verkehr
+die Reise|die Reisen|trip|Reisen
+der Reisepass|die Reisepässe|passport|Reisen
+der Ausweis|die Ausweise|ID card|Reisen
+das Visum|die Visa|visa|Reisen
+die Grenze|die Grenzen|border|Reisen
+der Koffer|die Koffer|suitcase|Reisen
+das Gepäck||luggage|Reisen
+der Rucksack|die Rucksäcke|backpack|Reisen
+die Abfahrt|die Abfahrten|departure|Reisen
+die Ankunft|die Ankünfte|arrival|Reisen
+die Verspätung|die Verspätungen|delay|Reisen
+der Anschluss|die Anschlüsse|connection|Reisen
+die Durchsage|die Durchsagen|announcement|Reisen
+der Fahrkartenautomat|die Fahrkartenautomaten|ticket machine|Reisen
+die Monatskarte|die Monatskarten|monthly ticket|Reisen
+das Deutschlandticket|die Deutschlandtickets|Germany ticket|Reisen
+der Führerschein|die Führerscheine|driving licence|Reisen
+die Tankstelle|die Tankstellen|petrol station|Reisen
+der Stau|die Staus|traffic jam|Reisen
+der Unfall|die Unfälle|accident|Reisen
+die Unterkunft|die Unterkünfte|accommodation|Reisen
+die Jugendherberge|die Jugendherbergen|youth hostel|Reisen
+die Sehenswürdigkeit|die Sehenswürdigkeiten|sight|Reisen
+die Landschaft|die Landschaften|landscape|Reisen
+umsteigen||to change (trains)|Reisen
+einsteigen||to get on|Reisen
+aussteigen||to get off|Reisen
+abfahren||to depart|Reisen
+ankommen||to arrive|Reisen
+reservieren||to reserve|Reisen
+buchen||to book|Reisen
+verpassen||to miss (train)|Reisen
+# Kommunikation & Gefühle
+die Nachricht|die Nachrichten|message / news|Kommunikation
+der Anruf|die Anrufe|phone call|Kommunikation
+die Mailbox|die Mailboxen|voicemail|Kommunikation
+der Brief|die Briefe|letter|Kommunikation
+die Postkarte|die Postkarten|postcard|Kommunikation
+das Paket|die Pakete|parcel|Kommunikation
+die Briefmarke|die Briefmarken|stamp|Kommunikation
+der Absender|die Absender|sender|Kommunikation
+der Empfänger|die Empfänger|recipient|Kommunikation
+die Einladung|die Einladungen|invitation|Kommunikation
+die Entschuldigung|die Entschuldigungen|apology|Kommunikation
+der Glückwunsch|die Glückwünsche|congratulations|Kommunikation
+die Meinung|die Meinungen|opinion|Kommunikation
+das Gespräch|die Gespräche|conversation|Kommunikation
+die Diskussion|die Diskussionen|discussion|Kommunikation
+das Gefühl|die Gefühle|feeling|Gefühle
+die Angst|die Ängste|fear|Gefühle
+die Freude|die Freuden|joy|Gefühle
+die Überraschung|die Überraschungen|surprise|Gefühle
+die Langeweile||boredom|Gefühle
+der Stress||stress|Gefühle
+die Lust||desire / inclination|Gefühle
+die Sorge|die Sorgen|worry|Gefühle
+zufrieden||satisfied|Gefühle
+aufgeregt||excited / nervous|Gefühle
+enttäuscht||disappointed|Gefühle
+überrascht||surprised|Gefühle
+wütend||angry|Gefühle
+ängstlich||anxious|Gefühle
+stolz||proud|Gefühle
+sich freuen||to be glad|Gefühle
+sich ärgern||to be annoyed|Gefühle
+sich interessieren||to be interested|Gefühle
+sich erinnern||to remember|Gefühle
+vergessen||to forget|Gefühle
+erzählen||to tell|Kommunikation
+besprechen||to discuss|Kommunikation
+empfehlen||to recommend|Kommunikation
+versprechen||to promise|Kommunikation
+sich entschuldigen||to apologise|Kommunikation
+gratulieren||to congratulate|Kommunikation
+# Vergangenheit (Partizipien)
+gewesen||been|Partizip
+gehabt||had|Partizip
+geworden||become|Partizip
+gemacht||done|Partizip
+gegangen||gone|Partizip
+gekommen||come|Partizip
+gefahren||driven|Partizip
+gesehen||seen|Partizip
+gelesen||read|Partizip
+geschrieben||written|Partizip
+gesprochen||spoken|Partizip
+gegessen||eaten|Partizip
+getrunken||drunk|Partizip
+geschlafen||slept|Partizip
+genommen||taken|Partizip
+gegeben||given|Partizip
+gefunden||found|Partizip
+gebracht||brought|Partizip
+gedacht||thought|Partizip
+gewusst||known|Partizip
+gekannt||known (person)|Partizip
+geblieben||stayed|Partizip
+vergessen||forgotten|Partizip
+verstanden||understood|Partizip
+bekommen||received|Partizip
+angerufen||phoned|Partizip
+aufgestanden||got up|Partizip
+eingekauft||shopped|Partizip
+umgezogen||moved house|Partizip
+passiert||happened|Partizip
+studiert||studied|Partizip
+# Adjektive & Adverbien
+pünktlich||punctual|Adjektive
+höflich||polite|Adjektive
+ehrlich||honest|Adjektive
+gefährlich||dangerous|Adjektive
+gemütlich||cosy|Adjektive
+ruhig||calm|Adjektive
+lustig||funny|Adjektive
+langweilig||boring|Adjektive
+hungrig||hungry|Adjektive
+durstig||thirsty|Adjektive
+nötig||necessary|Adjektive
+günstig||inexpensive|Adjektive
+möglich||possible|Adjektive
+unmöglich||impossible|Adjektive
+ähnlich||similar|Adjektive
+plötzlich||suddenly|Adjektive
+wirklich||really|Adjektive
+eigentlich||actually|Adjektive
+ziemlich||quite|Adjektive
+ungefähr||approximately|Adjektive
+bisschen||a bit|Adjektive
+genug||enough|Adjektive
+deshalb||therefore|Adjektive
+trotzdem||nevertheless|Adjektive
+außerdem||besides|Adjektive
+zuerst||first|Adjektive
+dann||then|Adjektive
+danach||afterwards|Adjektive
+schließlich||finally|Adjektive
+seit||since|Adjektive
+seid||(you) are|Adjektive
+wider||against|Adjektive
+während||during|Adjektive
+zwischen||between|Adjektive
+gegenüber||opposite|Adjektive
+entlang||along|Adjektive
+nebenan||next door|Adjektive
+draußen||outside|Adjektive
+drinnen||inside|Adjektive
+überall||everywhere|Adjektive
+nirgends||nowhere|Adjektive
+# Vereine & Freizeit
+der Verein|die Vereine|club|Freizeit
+die Mitgliedschaft|die Mitgliedschaften|membership|Freizeit
+das Mitglied|die Mitglieder|member|Freizeit
+die Mannschaft|die Mannschaften|team|Freizeit
+das Training||training|Freizeit
+das Schwimmbad|die Schwimmbäder|swimming pool|Freizeit
+das Fitnessstudio|die Fitnessstudios|gym|Freizeit
+die Ausstellung|die Ausstellungen|exhibition|Freizeit
+das Konzert|die Konzerte|concert|Freizeit
+die Veranstaltung|die Veranstaltungen|event|Freizeit
+der Eintritt||admission|Freizeit
+die Ermäßigung|die Ermäßigungen|reduction|Freizeit
+der Spaziergang|die Spaziergänge|walk|Freizeit
+der Ausflug|die Ausflüge|excursion|Freizeit
+das Picknick|die Picknicks|picnic|Freizeit
+das Grillen||barbecuing|Freizeit
+der Feiertag|die Feiertage|public holiday|Freizeit
+das Weihnachten||Christmas|Freizeit
+das Ostern||Easter|Freizeit
+das Silvester||New Year's Eve|Freizeit
+der Karneval||carnival|Freizeit
+sich treffen||to meet up|Freizeit
+sich unterhalten||to chat|Freizeit
+grillen||to barbecue|Freizeit
+feiern||to celebrate|Freizeit
+sich langweilen||to be bored|Freizeit
+sich entspannen||to relax|Freizeit

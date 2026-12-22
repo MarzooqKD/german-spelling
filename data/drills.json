@@ -1,0 +1,189 @@
+{
+ "meta": {
+  "title": "German Spelling – Fehlertypen und Drills",
+  "description": "Each mistake type has a German rule (shown in the app), an English gloss (long-press), a level where it first matters, a detection hint for the answer checker, and drill words that test exactly that rule. Drill words may also appear in words.json; the checker resolves them by spelling.",
+  "types": 20
+ },
+ "types": [
+  {
+   "id": "umlaut",
+   "name": "Umlaute ä ö ü",
+   "level": "A1",
+   "rule_de": "ä, ö, ü sind eigene Buchstaben. Ohne Punkte ist es ein anderes Wort: schon ≠ schön, Mutter ≠ Mütter.",
+   "rule_en": "ä, ö, ü are separate letters. Without the dots it is a different word.",
+   "detect": "expected has ä/ö/ü where typed has a/o/u (or ae/oe/ue)",
+   "words": ["schön", "die Tür", "die Küche", "der Schlüssel", "die Mütter", "die Äpfel", "fünf", "zwölf", "die Übung", "müde", "hören", "die Größe", "über", "für", "natürlich", "die Brücke", "die Bäckerei", "der Käse", "gemütlich", "die Prüfung"]
+  },
+  {
+   "id": "eszett",
+   "name": "ß oder ss",
+   "level": "A1",
+   "rule_de": "Nach langem Vokal oder Doppellaut (au, ei, eu) steht ß: Straße, heißen, groß. Nach kurzem Vokal steht ss: Fluss, essen, dass.",
+   "rule_en": "ß after a long vowel or diphthong, ss after a short vowel.",
+   "detect": "expected ß vs typed ss, or expected ss vs typed ß",
+   "words": ["die Straße", "heißen", "groß", "weiß", "der Fuß", "fleißig", "draußen", "schließen", "dreißig", "außerdem", "essen", "der Fluss", "das Wasser", "wissen", "müssen", "der Schluss", "die Adresse", "vergessen", "das Interesse", "der Pass"]
+  },
+  {
+   "id": "ie-ei",
+   "name": "ie oder ei",
+   "level": "A1",
+   "rule_de": "ie klingt wie ein langes i: Liebe, vier, die. ei klingt wie „ai“: mein, Eis, Freitag.",
+   "rule_en": "ie sounds like a long ee; ei sounds like English 'eye'.",
+   "detect": "expected ie where typed ei, or the reverse",
+   "words": ["vier", "die Liebe", "spielen", "der Brief", "wieder", "das Lied", "sieben", "die Familie", "lieber", "fliegen", "mein", "das Eis", "der Freitag", "drei", "klein", "die Zeit", "arbeiten", "heißen", "die Freiheit", "bleiben"]
+  },
+  {
+   "id": "doppelkonsonant",
+   "name": "Doppelte Konsonanten",
+   "level": "A1",
+   "rule_de": "Nach kurzem, betontem Vokal wird der Konsonant verdoppelt: Bett, kommen, Sonne. Nach langem Vokal nicht: Beet, Name, Sohn.",
+   "rule_en": "After a short stressed vowel the consonant doubles; after a long vowel it doesn't.",
+   "detect": "a doubled letter in expected is single in typed, or the reverse",
+   "words": ["das Bett", "kommen", "die Sonne", "der Mann", "die Mutter", "bitte", "alles", "schnell", "die Butter", "der Sommer", "die Kartoffel", "die Nummer", "der Koffer", "die Hoffnung", "treffen", "die Stelle", "immer", "die Woche", "nennen", "rennen"]
+  },
+  {
+   "id": "ck-tz",
+   "name": "ck und tz",
+   "level": "A1",
+   "rule_de": "Statt kk schreibt man ck, statt zz schreibt man tz: Zucker, Rücken, Platz, jetzt. Nach langem Vokal oder Konsonant bleibt k/z: Haken, Werk, Herz.",
+   "rule_en": "German writes ck instead of kk and tz instead of zz after a short vowel.",
+   "detect": "expected ck/tz where typed k/z/kk/zz",
+   "words": ["der Zucker", "der Rücken", "die Jacke", "der Rock", "die Brücke", "das Stück", "zurück", "die Bäckerei", "der Platz", "jetzt", "die Katze", "sitzen", "putzen", "die Mütze", "das Netz", "schwitzen", "der Satz", "plötzlich", "letzte", "benutzen"]
+  },
+  {
+   "id": "grossschreibung",
+   "name": "Großschreibung",
+   "level": "A1",
+   "rule_de": "Alle Nomen werden großgeschrieben – auch Dinge, die man nicht sehen kann: die Zeit, die Liebe, das Glück. Satzanfang und Sie (höflich) auch.",
+   "rule_en": "Every noun is capitalised, as are sentence starts and formal Sie.",
+   "detect": "first letter case differs between expected and typed",
+   "words": ["die Zeit", "das Glück", "die Liebe", "der Morgen", "die Arbeit", "das Essen", "der Hunger", "die Angst", "das Wetter", "die Ruhe", "der Spaß", "die Hilfe", "der Anfang", "das Ende", "die Antwort", "der Urlaub", "Sie", "Ihnen", "Ihr Name", "Guten Tag"]
+  },
+  {
+   "id": "artikel",
+   "name": "Artikel der / die / das",
+   "level": "A1",
+   "rule_de": "Jedes Nomen hat einen Artikel. Lerne ihn immer mit: der Tisch, die Lampe, das Fenster. Endung -ung, -heit, -keit, -schaft, -ion: immer die. Endung -chen, -lein: immer das.",
+   "rule_en": "Learn the article with the noun. -ung/-heit/-keit/-schaft/-ion are always die; -chen/-lein always das.",
+   "detect": "typed article differs from expected article",
+   "words": ["der Tisch", "die Lampe", "das Fenster", "die Wohnung", "die Freiheit", "die Möglichkeit", "die Freundschaft", "die Information", "das Mädchen", "das Brötchen", "der Käse", "das Mädchen", "die Butter", "der Monat", "das Jahr", "die Woche", "der Tag", "die Nacht", "das Zimmer", "der Schlüssel"]
+  },
+  {
+   "id": "plural",
+   "name": "Pluralformen",
+   "level": "A1",
+   "rule_de": "Es gibt fünf Pluralendungen: -e (Tische), -er (Kinder), -(e)n (Lampen), -s (Autos), keine Endung (Fenster) – oft mit Umlaut: Äpfel, Bücher, Städte.",
+   "rule_en": "Five plural patterns, often with an added umlaut. Learn each noun's plural with it.",
+   "detect": "typed plural differs from expected plural",
+   "words": ["die Tische", "die Kinder", "die Lampen", "die Autos", "die Fenster", "die Äpfel", "die Bücher", "die Städte", "die Häuser", "die Männer", "die Frauen", "die Stühle", "die Schlüssel", "die Züge", "die Bahnhöfe", "die Wörter", "die Ärzte", "die Hände", "die Füße", "die Söhne"]
+  },
+  {
+   "id": "dehnungs-h",
+   "name": "Dehnungs-h",
+   "level": "A2",
+   "rule_de": "Ein stummes h macht den Vokal lang: fahren, wohnen, Zahl, Uhr. Es steht meist vor l, m, n, r. Nicht jedes lange Wort hat eines: holen, Name.",
+   "rule_en": "A silent h lengthens the vowel, usually before l, m, n or r. Not every long vowel has one.",
+   "detect": "expected has h after a vowel where typed has none, or the reverse",
+   "words": ["fahren", "wohnen", "die Zahl", "die Uhr", "der Sohn", "das Jahr", "nehmen", "der Zahn", "die Bahn", "wählen", "der Lehrer", "die Wahl", "mehr", "sehr", "ohne", "die Bohne", "der Stuhl", "fühlen", "die Mühe", "empfehlen"]
+  },
+  {
+   "id": "ig-ich-isch",
+   "name": "-ig, -ich, -isch, -lich",
+   "level": "A2",
+   "rule_de": "-ig klingt am Wortende wie -ich, wird aber -ig geschrieben: wichtig, fleißig (wichtige!). -lich ist eine andere Endung: freundlich, möglich. -isch bei Herkunft und Art: englisch, praktisch.",
+   "rule_en": "-ig sounds like -ich at the end of a word but is spelt -ig (test with the -e form: wichtige). -lich and -isch are separate endings.",
+   "detect": "expected ends -ig/-ich/-isch and typed ends differently",
+   "words": ["wichtig", "fleißig", "richtig", "billig", "ruhig", "lustig", "günstig", "hungrig", "traurig", "fertig", "freundlich", "möglich", "natürlich", "höflich", "ehrlich", "gemütlich", "englisch", "praktisch", "typisch", "politisch"]
+  },
+  {
+   "id": "trennbar",
+   "name": "Trennbare Verben",
+   "level": "A2",
+   "rule_de": "Im Infinitiv und Partizip ein Wort: aufstehen, aufgestanden. Im Satz getrennt: Ich stehe um sieben auf. Das ge- steht zwischen Vorsilbe und Verb: an-ge-rufen.",
+   "rule_en": "One word in the infinitive and participle, split in a main clause; ge- goes between prefix and verb.",
+   "detect": "expected one word vs typed two, or ge- in the wrong place",
+   "words": ["aufstehen", "aufgestanden", "anrufen", "angerufen", "einkaufen", "eingekauft", "mitkommen", "mitgekommen", "fernsehen", "ferngesehen", "umziehen", "umgezogen", "ankommen", "angekommen", "abholen", "abgeholt", "zurückkommen", "zurückgekommen", "vorbereiten", "vorbereitet"]
+  },
+  {
+   "id": "partizip",
+   "name": "Partizip II",
+   "level": "A2",
+   "rule_de": "Regelmäßig: ge- + Stamm + -t (gemacht, gearbeitet). Unregelmäßig: ge- + Stamm (oft verändert) + -en (gegessen, gefahren, geschrieben). Verben auf -ieren ohne ge-: studiert.",
+   "rule_en": "Regular: ge-…-t. Irregular: ge-…-en with a changed stem. -ieren verbs take no ge-.",
+   "detect": "expected participle spelt differently (stem vowel, -t/-en, missing ge-)",
+   "words": ["gemacht", "gearbeitet", "gegessen", "gefahren", "geschrieben", "gesprochen", "getrunken", "genommen", "gegeben", "gefunden", "gesehen", "gelesen", "geblieben", "gewesen", "geworden", "gewusst", "gedacht", "gebracht", "studiert", "passiert"]
+  },
+  {
+   "id": "das-dass",
+   "name": "das oder dass",
+   "level": "B1",
+   "rule_de": "dass mit ss ist eine Konjunktion und leitet einen Nebensatz ein: Ich glaube, dass es regnet. das mit s ist Artikel oder Pronomen – Test: kann man „dieses“, „jenes“ oder „welches“ einsetzen? Dann das.",
+   "rule_en": "dass (ss) starts a subordinate clause; das (s) is an article or pronoun — if you can replace it with 'which' or 'this', it's das.",
+   "detect": "typed das where expected dass, or the reverse",
+   "words": ["dass", "das", "Ich glaube, dass es regnet.", "Das Kind, das dort spielt, ist mein Sohn.", "Ich hoffe, dass du kommst.", "Das Buch, das ich lese, ist spannend.", "Er sagt, dass er krank ist.", "Das ist richtig.", "Weißt du, dass morgen Feiertag ist?", "Das Haus, das wir gesehen haben, war zu teuer."]
+  },
+  {
+   "id": "seit-seid",
+   "name": "seit oder seid",
+   "level": "B1",
+   "rule_de": "seit mit t ist zeitlich: seit gestern, seit zwei Jahren. seid mit d ist das Verb sein für ihr: Ihr seid müde.",
+   "rule_en": "seit (t) means 'since'; seid (d) is 'you (plural) are'.",
+   "detect": "typed seit where expected seid, or the reverse",
+   "words": ["seit", "seid", "seit gestern", "seit zwei Jahren", "Ihr seid müde.", "Seid ihr fertig?", "Ich wohne seit März in Berlin.", "Seit wann lernst du Deutsch?", "Ihr seid herzlich eingeladen.", "seitdem"]
+  },
+  {
+   "id": "komma",
+   "name": "Komma vor Nebensätzen",
+   "level": "B1",
+   "rule_de": "Vor Nebensätzen mit dass, weil, wenn, obwohl, ob, damit und vor Relativsätzen steht immer ein Komma. Auch vor Infinitiv mit zu nach um, ohne, statt: Ich lerne, um zu bestehen.",
+   "rule_en": "Always a comma before subordinate clauses (dass, weil, wenn, obwohl, relative clauses) and before 'um … zu' infinitives.",
+   "detect": "expected comma missing in typed, or extra comma in typed",
+   "words": ["Ich glaube, dass er kommt.", "Ich bleibe zu Hause, weil es regnet.", "Wenn du Zeit hast, ruf mich an.", "Der Mann, der dort steht, ist mein Lehrer.", "Ich weiß nicht, ob er kommt.", "Obwohl es kalt ist, gehen wir spazieren.", "Ich lerne Deutsch, um in Deutschland zu arbeiten.", "Sie fragte, wann der Zug fährt.", "Er ging, ohne sich zu verabschieden.", "Ich hoffe, dass alles gut geht."]
+  },
+  {
+   "id": "kompositum",
+   "name": "Zusammengesetzte Nomen",
+   "level": "B1",
+   "rule_de": "Komposita werden zusammengeschrieben: Krankenversicherungskarte, nicht Kranken Versicherungs Karte. Oft steht ein Fugen-s oder -n dazwischen: Geburtstagskuchen, Straßenbahn. Der Artikel kommt vom letzten Wort.",
+   "rule_en": "Compounds are one word, often with a linking -s or -n. The last part decides the article.",
+   "detect": "typed has spaces or hyphen where expected is one word, or missing/extra linking letter",
+   "words": ["die Krankenversicherungskarte", "der Geburtstagskuchen", "die Straßenbahn", "die Aufenthaltserlaubnis", "das Vorstellungsgespräch", "der Mietvertrag", "die Wohnungsbesichtigung", "der Hauptbahnhof", "die Sehenswürdigkeit", "die Geschwindigkeitsbegrenzung", "der Arbeitsvertrag", "die Lebensmittel", "der Fahrkartenautomat", "die Öffnungszeiten", "das Wochenende", "der Kühlschrank", "die Waschmaschine", "die Haltestelle", "das Deutschlandticket", "die Staatsangehörigkeit"]
+  },
+  {
+   "id": "adjektivendung",
+   "name": "Adjektivendungen",
+   "level": "B1",
+   "rule_de": "Vor dem Nomen bekommt das Adjektiv eine Endung: der gute Mann, ein guter Mann, mit dem guten Mann. Die Endung hängt von Artikel, Kasus, Genus und Zahl ab.",
+   "rule_en": "Adjectives before a noun take an ending that depends on the article, case, gender and number.",
+   "detect": "typed adjective ending differs from expected",
+   "words": ["der gute Mann", "ein guter Mann", "die gute Frau", "eine gute Frau", "das gute Kind", "ein gutes Kind", "mit dem guten Mann", "mit der guten Frau", "die guten Kinder", "einen guten Tag", "ein neues Auto", "eine kleine Wohnung", "der schöne Garten", "mit freundlichen Grüßen", "sehr geehrte Damen und Herren", "sehr geehrter Herr Müller", "am nächsten Montag", "im letzten Jahr", "zum ersten Mal", "ein wichtiger Termin"]
+  },
+  {
+   "id": "nominalisierung",
+   "name": "Nominalisierung",
+   "level": "B2",
+   "rule_de": "Verben und Adjektive werden groß, wenn sie als Nomen gebraucht werden: das Lesen, beim Essen, etwas Neues, nichts Besonderes, alles Gute. Signale: Artikel, zum/beim/am, etwas/nichts/viel/alles.",
+   "rule_en": "Verbs and adjectives used as nouns are capitalised; look for an article, zum/beim/am, or etwas/nichts/viel/alles before them.",
+   "detect": "expected capital after article/etwas/nichts/alles where typed has lower case",
+   "words": ["das Lesen", "beim Essen", "zum Schreiben", "etwas Neues", "nichts Besonderes", "alles Gute", "viel Erfolg", "das Wichtigste", "im Allgemeinen", "im Folgenden", "am Anfang", "zu Ende", "heute Morgen", "gestern Abend", "morgen früh", "das Zusammenleben", "die Deutschen", "der Erwachsene", "die Angestellten", "des Weiteren"]
+  },
+  {
+   "id": "fremdwort",
+   "name": "Fremdwörter",
+   "level": "B2",
+   "rule_de": "Fremdwörter behalten oft ihre Schreibung: ph, th, rh, y, qu, -ieren, -tion, -enz. Merke: Rhythmus, Niveau, Engagement, Portemonnaie, Ingenieur, Physik, Philosophie, Qualität.",
+   "rule_en": "Loanwords keep their original spelling patterns: ph, th, rh, y, qu, -ieren, -tion, -enz.",
+   "detect": "expected ph/th/rh/y/qu/-tion/-enz spelt phonetically in typed",
+   "words": ["der Rhythmus", "das Niveau", "das Engagement", "das Portemonnaie", "der Ingenieur", "die Physik", "die Philosophie", "die Qualität", "die Theorie", "die Hypothese", "die Atmosphäre", "die Katastrophe", "sympathisch", "der Charakter", "die Konsequenz", "die Existenz", "effizient", "das Interview", "die Garage", "das Budget"]
+  },
+  {
+   "id": "konjunktiv",
+   "name": "Konjunktiv II",
+   "level": "B2",
+   "rule_de": "Konjunktiv II hat fast immer einen Umlaut: hätte, wäre, könnte, müsste, dürfte, wüsste, käme, gäbe. Ohne Umlaut ist es Präteritum: hatte, konnte, musste.",
+   "rule_en": "Konjunktiv II almost always carries an umlaut; without it the form is simple past.",
+   "detect": "expected ä/ö/ü in a modal/auxiliary form where typed has a/o/u",
+   "words": ["hätte", "wäre", "könnte", "müsste", "dürfte", "wüsste", "käme", "gäbe", "ließe", "bräuchte", "würde", "sollte", "wollte", "hatte", "war", "konnte", "musste", "durfte", "wusste", "kam"]
+  }
+ ]
+}

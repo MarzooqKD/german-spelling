@@ -1,0 +1,542 @@
+# level A1 — format: word|plural|english|topic   (nouns carry their article; non-nouns leave plural empty)
+# Begrüßung & Höflichkeit
+hallo||hello|Begrüßung
+tschüss||bye|Begrüßung
+danke||thank you|Begrüßung
+bitte||please / you're welcome|Begrüßung
+Entschuldigung||excuse me / sorry|Begrüßung
+der Morgen|die Morgen|morning|Begrüßung
+der Abend|die Abende|evening|Begrüßung
+die Nacht|die Nächte|night|Begrüßung
+der Tag|die Tage|day|Begrüßung
+willkommen||welcome|Begrüßung
+auf Wiedersehen||goodbye|Begrüßung
+die Frage|die Fragen|question|Begrüßung
+die Antwort|die Antworten|answer|Begrüßung
+der Name|die Namen|name|Begrüßung
+der Vorname|die Vornamen|first name|Begrüßung
+der Nachname|die Nachnamen|surname|Begrüßung
+die Adresse|die Adressen|address|Begrüßung
+die Telefonnummer|die Telefonnummern|phone number|Begrüßung
+die E-Mail|die E-Mails|email|Begrüßung
+der Herr|die Herren|Mr / gentleman|Begrüßung
+die Frau|die Frauen|Mrs / woman|Begrüßung
+# Familie & Menschen
+die Familie|die Familien|family|Familie
+die Mutter|die Mütter|mother|Familie
+der Vater|die Väter|father|Familie
+die Eltern||parents|Familie
+der Bruder|die Brüder|brother|Familie
+die Schwester|die Schwestern|sister|Familie
+die Tochter|die Töchter|daughter|Familie
+der Sohn|die Söhne|son|Familie
+das Kind|die Kinder|child|Familie
+die Großmutter|die Großmütter|grandmother|Familie
+der Großvater|die Großväter|grandfather|Familie
+die Großeltern||grandparents|Familie
+der Onkel|die Onkel|uncle|Familie
+die Tante|die Tanten|aunt|Familie
+der Mann|die Männer|man / husband|Familie
+der Freund|die Freunde|friend / boyfriend|Familie
+die Freundin|die Freundinnen|friend / girlfriend|Familie
+der Mensch|die Menschen|human being|Familie
+die Leute||people|Familie
+der Nachbar|die Nachbarn|neighbour|Familie
+das Baby|die Babys|baby|Familie
+der Junge|die Jungen|boy|Familie
+das Mädchen|die Mädchen|girl|Familie
+verheiratet||married|Familie
+ledig||single|Familie
+# Zahlen & Zeit
+eins||one|Zahlen
+zwei||two|Zahlen
+drei||three|Zahlen
+vier||four|Zahlen
+fünf||five|Zahlen
+sechs||six|Zahlen
+sieben||seven|Zahlen
+acht||eight|Zahlen
+neun||nine|Zahlen
+zehn||ten|Zahlen
+elf||eleven|Zahlen
+zwölf||twelve|Zahlen
+dreizehn||thirteen|Zahlen
+zwanzig||twenty|Zahlen
+dreißig||thirty|Zahlen
+vierzig||forty|Zahlen
+fünfzig||fifty|Zahlen
+sechzig||sixty|Zahlen
+siebzig||seventy|Zahlen
+achtzig||eighty|Zahlen
+neunzig||ninety|Zahlen
+hundert||hundred|Zahlen
+tausend||thousand|Zahlen
+die Zahl|die Zahlen|number|Zahlen
+die Nummer|die Nummern|number (ID, phone)|Zahlen
+die Uhr|die Uhren|clock / o'clock|Zeit
+die Uhrzeit|die Uhrzeiten|time of day|Zeit
+die Zeit|die Zeiten|time|Zeit
+die Stunde|die Stunden|hour|Zeit
+die Minute|die Minuten|minute|Zeit
+die Sekunde|die Sekunden|second|Zeit
+die Woche|die Wochen|week|Zeit
+das Wochenende|die Wochenenden|weekend|Zeit
+der Monat|die Monate|month|Zeit
+das Jahr|die Jahre|year|Zeit
+heute||today|Zeit
+morgen||tomorrow|Zeit
+gestern||yesterday|Zeit
+jetzt||now|Zeit
+später||later|Zeit
+früh||early|Zeit
+spät||late|Zeit
+immer||always|Zeit
+nie||never|Zeit
+oft||often|Zeit
+manchmal||sometimes|Zeit
+der Montag|die Montage|Monday|Zeit
+der Dienstag|die Dienstage|Tuesday|Zeit
+der Mittwoch|die Mittwoche|Wednesday|Zeit
+der Donnerstag|die Donnerstage|Thursday|Zeit
+der Freitag|die Freitage|Friday|Zeit
+der Samstag|die Samstage|Saturday|Zeit
+der Sonntag|die Sonntage|Sunday|Zeit
+der Januar|die Januare|January|Zeit
+der Februar|die Februare|February|Zeit
+der März|die Märze|March|Zeit
+der April|die Aprile|April|Zeit
+der Mai|die Maie|May|Zeit
+der Juni|die Junis|June|Zeit
+der Juli|die Julis|July|Zeit
+der August|die Auguste|August|Zeit
+der September|die September|September|Zeit
+der Oktober|die Oktober|October|Zeit
+der November|die November|November|Zeit
+der Dezember|die Dezember|December|Zeit
+der Frühling|die Frühlinge|spring|Zeit
+der Sommer|die Sommer|summer|Zeit
+der Herbst|die Herbste|autumn|Zeit
+der Winter|die Winter|winter|Zeit
+der Geburtstag|die Geburtstage|birthday|Zeit
+# Essen & Trinken
+das Essen|die Essen|food / meal|Essen
+das Frühstück|die Frühstücke|breakfast|Essen
+das Mittagessen|die Mittagessen|lunch|Essen
+das Abendessen|die Abendessen|dinner|Essen
+das Brot|die Brote|bread|Essen
+das Brötchen|die Brötchen|bread roll|Essen
+die Butter||butter|Essen
+der Käse|die Käse|cheese|Essen
+die Wurst|die Würste|sausage|Essen
+das Fleisch||meat|Essen
+der Fisch|die Fische|fish|Essen
+das Ei|die Eier|egg|Essen
+die Milch||milk|Essen
+der Zucker||sugar|Essen
+das Salz||salt|Essen
+der Pfeffer||pepper|Essen
+das Obst||fruit|Essen
+das Gemüse||vegetables|Essen
+der Apfel|die Äpfel|apple|Essen
+die Banane|die Bananen|banana|Essen
+die Kartoffel|die Kartoffeln|potato|Essen
+die Tomate|die Tomaten|tomato|Essen
+die Zwiebel|die Zwiebeln|onion|Essen
+der Reis||rice|Essen
+die Nudeln||pasta|Essen
+die Suppe|die Suppen|soup|Essen
+der Salat|die Salate|salad|Essen
+der Kuchen|die Kuchen|cake|Essen
+die Schokolade|die Schokoladen|chocolate|Essen
+das Wasser||water|Essen
+der Kaffee|die Kaffees|coffee|Essen
+der Tee|die Tees|tea|Essen
+der Saft|die Säfte|juice|Essen
+das Bier|die Biere|beer|Essen
+der Wein|die Weine|wine|Essen
+die Flasche|die Flaschen|bottle|Essen
+das Glas|die Gläser|glass|Essen
+die Tasse|die Tassen|cup|Essen
+der Teller|die Teller|plate|Essen
+das Messer|die Messer|knife|Essen
+die Gabel|die Gabeln|fork|Essen
+der Löffel|die Löffel|spoon|Essen
+das Restaurant|die Restaurants|restaurant|Essen
+die Speisekarte|die Speisekarten|menu|Essen
+die Rechnung|die Rechnungen|bill|Essen
+das Trinkgeld|die Trinkgelder|tip|Essen
+der Hunger||hunger|Essen
+der Durst||thirst|Essen
+lecker||tasty|Essen
+süß||sweet|Essen
+frisch||fresh|Essen
+# Wohnen
+die Wohnung|die Wohnungen|flat|Wohnen
+das Haus|die Häuser|house|Wohnen
+das Zimmer|die Zimmer|room|Wohnen
+die Küche|die Küchen|kitchen|Wohnen
+das Bad|die Bäder|bathroom|Wohnen
+das Schlafzimmer|die Schlafzimmer|bedroom|Wohnen
+das Wohnzimmer|die Wohnzimmer|living room|Wohnen
+der Flur|die Flure|hallway|Wohnen
+der Balkon|die Balkone|balcony|Wohnen
+der Keller|die Keller|cellar|Wohnen
+die Tür|die Türen|door|Wohnen
+das Fenster|die Fenster|window|Wohnen
+die Wand|die Wände|wall|Wohnen
+der Boden|die Böden|floor|Wohnen
+die Treppe|die Treppen|stairs|Wohnen
+der Schlüssel|die Schlüssel|key|Wohnen
+der Tisch|die Tische|table|Wohnen
+der Stuhl|die Stühle|chair|Wohnen
+das Bett|die Betten|bed|Wohnen
+der Schrank|die Schränke|wardrobe|Wohnen
+das Sofa|die Sofas|sofa|Wohnen
+die Lampe|die Lampen|lamp|Wohnen
+der Kühlschrank|die Kühlschränke|fridge|Wohnen
+der Herd|die Herde|stove|Wohnen
+die Waschmaschine|die Waschmaschinen|washing machine|Wohnen
+die Dusche|die Duschen|shower|Wohnen
+die Toilette|die Toiletten|toilet|Wohnen
+der Spiegel|die Spiegel|mirror|Wohnen
+die Miete|die Mieten|rent|Wohnen
+der Vermieter|die Vermieter|landlord|Wohnen
+der Mieter|die Mieter|tenant|Wohnen
+der Müll||rubbish|Wohnen
+der Strom||electricity|Wohnen
+das Licht|die Lichter|light|Wohnen
+die Heizung|die Heizungen|heating|Wohnen
+der Garten|die Gärten|garden|Wohnen
+die Straße|die Straßen|street|Wohnen
+die Hausnummer|die Hausnummern|house number|Wohnen
+die Postleitzahl|die Postleitzahlen|postcode|Wohnen
+der Stock|die Stockwerke|floor (storey)|Wohnen
+das Erdgeschoss|die Erdgeschosse|ground floor|Wohnen
+# Stadt & Verkehr
+die Stadt|die Städte|city|Stadt
+das Dorf|die Dörfer|village|Stadt
+das Land|die Länder|country|Stadt
+der Bahnhof|die Bahnhöfe|railway station|Verkehr
+der Hauptbahnhof|die Hauptbahnhöfe|main station|Verkehr
+die Haltestelle|die Haltestellen|stop|Verkehr
+der Bus|die Busse|bus|Verkehr
+der Zug|die Züge|train|Verkehr
+die U-Bahn|die U-Bahnen|underground|Verkehr
+die Straßenbahn|die Straßenbahnen|tram|Verkehr
+das Auto|die Autos|car|Verkehr
+das Fahrrad|die Fahrräder|bicycle|Verkehr
+das Taxi|die Taxis|taxi|Verkehr
+das Flugzeug|die Flugzeuge|aeroplane|Verkehr
+der Flughafen|die Flughäfen|airport|Verkehr
+die Fahrkarte|die Fahrkarten|ticket|Verkehr
+das Ticket|die Tickets|ticket|Verkehr
+der Fahrplan|die Fahrpläne|timetable|Verkehr
+das Gleis|die Gleise|platform|Verkehr
+die Richtung|die Richtungen|direction|Verkehr
+die Ampel|die Ampeln|traffic light|Verkehr
+die Kreuzung|die Kreuzungen|crossroads|Verkehr
+die Brücke|die Brücken|bridge|Stadt
+der Platz|die Plätze|square / seat|Stadt
+der Park|die Parks|park|Stadt
+die Kirche|die Kirchen|church|Stadt
+das Rathaus|die Rathäuser|town hall|Stadt
+die Post|die Posten|post office|Stadt
+die Bank|die Banken|bank|Stadt
+die Apotheke|die Apotheken|pharmacy|Stadt
+das Krankenhaus|die Krankenhäuser|hospital|Stadt
+die Schule|die Schulen|school|Stadt
+die Universität|die Universitäten|university|Stadt
+die Bibliothek|die Bibliotheken|library|Stadt
+das Kino|die Kinos|cinema|Stadt
+das Museum|die Museen|museum|Stadt
+das Hotel|die Hotels|hotel|Stadt
+das Café|die Cafés|café|Stadt
+der Supermarkt|die Supermärkte|supermarket|Einkaufen
+die Bäckerei|die Bäckereien|bakery|Einkaufen
+der Markt|die Märkte|market|Einkaufen
+das Geschäft|die Geschäfte|shop|Einkaufen
+der Laden|die Läden|shop|Einkaufen
+links||left|Verkehr
+rechts||right|Verkehr
+geradeaus||straight ahead|Verkehr
+hier||here|Verkehr
+dort||there|Verkehr
+weit||far|Verkehr
+nah||near|Verkehr
+# Einkaufen & Geld
+das Geld||money|Einkaufen
+der Euro|die Euros|euro|Einkaufen
+der Cent|die Cents|cent|Einkaufen
+der Preis|die Preise|price|Einkaufen
+die Kasse|die Kassen|checkout|Einkaufen
+die Tüte|die Tüten|bag|Einkaufen
+die Tasche|die Taschen|bag|Einkaufen
+der Kunde|die Kunden|customer|Einkaufen
+der Verkäufer|die Verkäufer|shop assistant|Einkaufen
+das Angebot|die Angebote|offer|Einkaufen
+die Quittung|die Quittungen|receipt|Einkaufen
+die Karte|die Karten|card / map|Einkaufen
+bar||in cash|Einkaufen
+billig||cheap|Einkaufen
+teuer||expensive|Einkaufen
+kaufen||to buy|Einkaufen
+bezahlen||to pay|Einkaufen
+kosten||to cost|Einkaufen
+# Körper & Gesundheit
+der Körper|die Körper|body|Körper
+der Kopf|die Köpfe|head|Körper
+das Haar|die Haare|hair|Körper
+das Auge|die Augen|eye|Körper
+die Nase|die Nasen|nose|Körper
+der Mund|die Münder|mouth|Körper
+das Ohr|die Ohren|ear|Körper
+der Zahn|die Zähne|tooth|Körper
+der Hals|die Hälse|neck / throat|Körper
+der Arm|die Arme|arm|Körper
+die Hand|die Hände|hand|Körper
+der Finger|die Finger|finger|Körper
+der Bauch|die Bäuche|belly|Körper
+der Rücken|die Rücken|back|Körper
+das Bein|die Beine|leg|Körper
+der Fuß|die Füße|foot|Körper
+das Herz|die Herzen|heart|Körper
+der Arzt|die Ärzte|doctor|Gesundheit
+die Ärztin|die Ärztinnen|doctor (f)|Gesundheit
+der Termin|die Termine|appointment|Gesundheit
+die Krankheit|die Krankheiten|illness|Gesundheit
+die Schmerzen||pain|Gesundheit
+das Fieber||fever|Gesundheit
+die Erkältung|die Erkältungen|cold|Gesundheit
+die Tablette|die Tabletten|tablet|Gesundheit
+das Medikament|die Medikamente|medicine|Gesundheit
+das Rezept|die Rezepte|prescription / recipe|Gesundheit
+die Krankenkasse|die Krankenkassen|health insurer|Gesundheit
+krank||ill|Gesundheit
+gesund||healthy|Gesundheit
+müde||tired|Gesundheit
+# Kleidung & Farben
+die Kleidung||clothing|Kleidung
+die Hose|die Hosen|trousers|Kleidung
+das Hemd|die Hemden|shirt|Kleidung
+das T-Shirt|die T-Shirts|T-shirt|Kleidung
+die Jacke|die Jacken|jacket|Kleidung
+der Mantel|die Mäntel|coat|Kleidung
+der Pullover|die Pullover|jumper|Kleidung
+das Kleid|die Kleider|dress|Kleidung
+der Rock|die Röcke|skirt|Kleidung
+der Schuh|die Schuhe|shoe|Kleidung
+die Socke|die Socken|sock|Kleidung
+die Mütze|die Mützen|cap / beanie|Kleidung
+der Schal|die Schals|scarf|Kleidung
+die Brille|die Brillen|glasses|Kleidung
+die Größe|die Größen|size|Kleidung
+die Farbe|die Farben|colour|Farben
+rot||red|Farben
+blau||blue|Farben
+grün||green|Farben
+gelb||yellow|Farben
+schwarz||black|Farben
+weiß||white|Farben
+grau||grey|Farben
+braun||brown|Farben
+orange||orange|Farben
+rosa||pink|Farben
+lila||purple|Farben
+# Arbeit & Lernen
+die Arbeit|die Arbeiten|work|Arbeit
+der Beruf|die Berufe|profession|Arbeit
+der Job|die Jobs|job|Arbeit
+die Firma|die Firmen|company|Arbeit
+das Büro|die Büros|office|Arbeit
+der Chef|die Chefs|boss|Arbeit
+der Kollege|die Kollegen|colleague|Arbeit
+die Kollegin|die Kolleginnen|colleague (f)|Arbeit
+der Student|die Studenten|student|Lernen
+die Studentin|die Studentinnen|student (f)|Lernen
+der Lehrer|die Lehrer|teacher|Lernen
+die Lehrerin|die Lehrerinnen|teacher (f)|Lernen
+der Kurs|die Kurse|course|Lernen
+die Sprache|die Sprachen|language|Lernen
+das Deutsch||German|Lernen
+das Englisch||English|Lernen
+das Wort|die Wörter|word|Lernen
+der Satz|die Sätze|sentence|Lernen
+das Buch|die Bücher|book|Lernen
+das Heft|die Hefte|exercise book|Lernen
+der Stift|die Stifte|pen|Lernen
+das Papier|die Papiere|paper|Lernen
+die Hausaufgabe|die Hausaufgaben|homework|Lernen
+die Prüfung|die Prüfungen|exam|Lernen
+die Pause|die Pausen|break|Lernen
+der Computer|die Computer|computer|Arbeit
+das Handy|die Handys|mobile phone|Arbeit
+das Internet||internet|Arbeit
+# Verben (Infinitiv)
+sein||to be|Verben
+haben||to have|Verben
+werden||to become|Verben
+machen||to do / make|Verben
+gehen||to go|Verben
+kommen||to come|Verben
+fahren||to drive / travel|Verben
+sehen||to see|Verben
+lesen||to read|Verben
+schreiben||to write|Verben
+sprechen||to speak|Verben
+hören||to hear|Verben
+essen||to eat|Verben
+trinken||to drink|Verben
+schlafen||to sleep|Verben
+wohnen||to live (reside)|Verben
+leben||to live|Verben
+arbeiten||to work|Verben
+lernen||to learn|Verben
+studieren||to study (uni)|Verben
+spielen||to play|Verben
+kochen||to cook|Verben
+lieben||to love|Verben
+mögen||to like|Verben
+möchten||would like|Verben
+können||can|Verben
+müssen||must|Verben
+wollen||to want|Verben
+dürfen||may|Verben
+sollen||should|Verben
+wissen||to know (fact)|Verben
+kennen||to know (person)|Verben
+heißen||to be called|Verben
+fragen||to ask|Verben
+antworten||to answer|Verben
+verstehen||to understand|Verben
+brauchen||to need|Verben
+suchen||to look for|Verben
+finden||to find|Verben
+nehmen||to take|Verben
+geben||to give|Verben
+bringen||to bring|Verben
+holen||to fetch|Verben
+öffnen||to open|Verben
+schließen||to close|Verben
+warten||to wait|Verben
+treffen||to meet|Verben
+helfen||to help|Verben
+zeigen||to show|Verben
+anrufen||to phone|Verben
+aufstehen||to get up|Verben
+einkaufen||to shop|Verben
+fernsehen||to watch TV|Verben
+mitkommen||to come along|Verben
+zurückkommen||to come back|Verben
+# Adjektive & kleine Wörter
+gut||good|Adjektive
+schlecht||bad|Adjektive
+groß||big|Adjektive
+klein||small|Adjektive
+neu||new|Adjektive
+alt||old|Adjektive
+jung||young|Adjektive
+schön||beautiful|Adjektive
+hässlich||ugly|Adjektive
+schnell||fast|Adjektive
+langsam||slow|Adjektive
+laut||loud|Adjektive
+leise||quiet|Adjektive
+warm||warm|Adjektive
+kalt||cold|Adjektive
+heiß||hot|Adjektive
+richtig||correct|Adjektive
+falsch||wrong|Adjektive
+wichtig||important|Adjektive
+schwierig||difficult|Adjektive
+leicht||easy / light|Adjektive
+schwer||heavy / hard|Adjektive
+glücklich||happy|Adjektive
+traurig||sad|Adjektive
+fleißig||hard-working|Adjektive
+nett||nice|Adjektive
+freundlich||friendly|Adjektive
+fertig||finished / ready|Adjektive
+offen||open|Adjektive
+geschlossen||closed|Adjektive
+viel||much|Kleine Wörter
+wenig||little|Kleine Wörter
+sehr||very|Kleine Wörter
+auch||also|Kleine Wörter
+nicht||not|Kleine Wörter
+nichts||nothing|Kleine Wörter
+etwas||something|Kleine Wörter
+alles||everything|Kleine Wörter
+vielleicht||maybe|Kleine Wörter
+natürlich||of course|Kleine Wörter
+zusammen||together|Kleine Wörter
+allein||alone|Kleine Wörter
+schon||already|Kleine Wörter
+noch||still / yet|Kleine Wörter
+wieder||again|Kleine Wörter
+nur||only|Kleine Wörter
+aber||but|Kleine Wörter
+oder||or|Kleine Wörter
+und||and|Kleine Wörter
+weil||because|Kleine Wörter
+dass||that (conjunction)|Kleine Wörter
+wenn||if / when|Kleine Wörter
+ich||I|Kleine Wörter
+du||you|Kleine Wörter
+wir||we|Kleine Wörter
+ihr||you (plural) / her|Kleine Wörter
+sie||she / they|Kleine Wörter
+Sie||you (formal)|Kleine Wörter
+mein||my|Kleine Wörter
+dein||your|Kleine Wörter
+sein||his|Kleine Wörter
+unser||our|Kleine Wörter
+euer||your (plural)|Kleine Wörter
+dieser||this|Kleine Wörter
+welcher||which|Kleine Wörter
+wer||who|Kleine Wörter
+was||what|Kleine Wörter
+wo||where|Kleine Wörter
+wann||when|Kleine Wörter
+warum||why|Kleine Wörter
+wie||how|Kleine Wörter
+woher||where from|Kleine Wörter
+wohin||where to|Kleine Wörter
+# Wetter & Natur
+das Wetter||weather|Wetter
+die Sonne|die Sonnen|sun|Wetter
+der Regen||rain|Wetter
+der Schnee||snow|Wetter
+der Wind|die Winde|wind|Wetter
+die Wolke|die Wolken|cloud|Wetter
+der Himmel|die Himmel|sky|Wetter
+der Baum|die Bäume|tree|Wetter
+die Blume|die Blumen|flower|Wetter
+der Hund|die Hunde|dog|Wetter
+die Katze|die Katzen|cat|Wetter
+der Vogel|die Vögel|bird|Wetter
+der Fluss|die Flüsse|river|Wetter
+der See|die Seen|lake|Wetter
+das Meer|die Meere|sea|Wetter
+der Berg|die Berge|mountain|Wetter
+der Wald|die Wälder|forest|Wetter
+# Freizeit
+die Freizeit||free time|Freizeit
+das Hobby|die Hobbys|hobby|Freizeit
+die Musik||music|Freizeit
+das Lied|die Lieder|song|Freizeit
+der Film|die Filme|film|Freizeit
+der Sport||sport|Freizeit
+der Fußball|die Fußbälle|football|Freizeit
+das Spiel|die Spiele|game|Freizeit
+die Reise|die Reisen|journey|Freizeit
+der Urlaub|die Urlaube|holiday|Freizeit
+die Party|die Partys|party|Freizeit
+das Geschenk|die Geschenke|present|Freizeit
+das Foto|die Fotos|photo|Freizeit
+die Zeitung|die Zeitungen|newspaper|Freizeit
+der Fernseher|die Fernseher|television|Freizeit
+schwimmen||to swim|Freizeit
+tanzen||to dance|Freizeit
+singen||to sing|Freizeit
+wandern||to hike|Freizeit
+laufen||to run / walk|Freizeit

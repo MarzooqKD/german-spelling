@@ -1,0 +1,328 @@
+# level B2 — word|plural|english|topic
+# Fremdwörter & schwierige Schreibung
+der Rhythmus|die Rhythmen|rhythm|Fremdwörter
+das Niveau|die Niveaus|level|Fremdwörter
+das Engagement||commitment|Fremdwörter
+die Nuance|die Nuancen|nuance|Fremdwörter
+das Portemonnaie|die Portemonnaies|wallet|Fremdwörter
+die Jalousie|die Jalousien|blind|Fremdwörter
+die Garage|die Garagen|garage|Fremdwörter
+das Restaurant|die Restaurants|restaurant|Fremdwörter
+der Ingenieur|die Ingenieure|engineer|Fremdwörter
+die Ingenieurin|die Ingenieurinnen|engineer (f)|Fremdwörter
+der Friseur|die Friseure|hairdresser|Fremdwörter
+das Interview|die Interviews|interview|Fremdwörter
+das Budget|die Budgets|budget|Fremdwörter
+der Service|die Services|service|Fremdwörter
+das Management||management|Fremdwörter
+der Standard|die Standards|standard|Fremdwörter
+die Standardsprache|die Standardsprachen|standard language|Fremdwörter
+das Interesse|die Interessen|interest|Fremdwörter
+die Initiative|die Initiativen|initiative|Fremdwörter
+die Intelligenz||intelligence|Fremdwörter
+die Theorie|die Theorien|theory|Fremdwörter
+die Hypothese|die Hypothesen|hypothesis|Fremdwörter
+die These|die Thesen|thesis / claim|Fremdwörter
+die Analyse|die Analysen|analysis|Fremdwörter
+die Synthese|die Synthesen|synthesis|Fremdwörter
+die Methode|die Methoden|method|Fremdwörter
+die Kategorie|die Kategorien|category|Fremdwörter
+die Strategie|die Strategien|strategy|Fremdwörter
+die Prognose|die Prognosen|forecast|Fremdwörter
+die Diagnose|die Diagnosen|diagnosis|Fremdwörter
+die Therapie|die Therapien|therapy|Fremdwörter
+das Symptom|die Symptome|symptom|Fremdwörter
+die Physik||physics|Fremdwörter
+die Philosophie||philosophy|Fremdwörter
+die Psychologie||psychology|Fremdwörter
+die Pharmazie||pharmacy (science)|Fremdwörter
+die Atmosphäre|die Atmosphären|atmosphere|Fremdwörter
+die Katastrophe|die Katastrophen|catastrophe|Fremdwörter
+der Triumph|die Triumphe|triumph|Fremdwörter
+die Sympathie|die Sympathien|liking|Fremdwörter
+sympathisch||likeable|Fremdwörter
+der Charakter|die Charaktere|character|Fremdwörter
+die Chance|die Chancen|chance|Fremdwörter
+der Chef|die Chefs|boss|Fremdwörter
+die Chemie||chemistry|Fremdwörter
+der Chirurg|die Chirurgen|surgeon|Fremdwörter
+das Orchester|die Orchester|orchestra|Fremdwörter
+die Qualität|die Qualitäten|quality|Fremdwörter
+die Quantität|die Quantitäten|quantity|Fremdwörter
+die Quelle|die Quellen|source|Fremdwörter
+die Konsequenz|die Konsequenzen|consequence|Fremdwörter
+die Kompetenz|die Kompetenzen|competence|Fremdwörter
+die Existenz|die Existenzen|existence|Fremdwörter
+die Differenz|die Differenzen|difference|Fremdwörter
+die Tendenz|die Tendenzen|tendency|Fremdwörter
+die Effizienz||efficiency|Fremdwörter
+effizient||efficient|Fremdwörter
+die Distanz|die Distanzen|distance|Fremdwörter
+die Toleranz||tolerance|Fremdwörter
+die Akzeptanz||acceptance|Fremdwörter
+akzeptieren||to accept|Fremdwörter
+die Diskrepanz|die Diskrepanzen|discrepancy|Fremdwörter
+der Kommentar|die Kommentare|comment|Fremdwörter
+die Kommunikation||communication|Fremdwörter
+die Kommission|die Kommissionen|commission|Fremdwörter
+der Kompromiss|die Kompromisse|compromise|Fremdwörter
+die Adresse|die Adressen|address|Fremdwörter
+das Appartement|die Appartements|apartment|Fremdwörter
+der Apparat|die Apparate|apparatus|Fremdwörter
+der Appetit||appetite|Fremdwörter
+die Karriere|die Karrieren|career|Fremdwörter
+die Galerie|die Galerien|gallery|Fremdwörter
+die Allee|die Alleen|avenue|Fremdwörter
+die Idee|die Ideen|idea|Fremdwörter
+die Armee|die Armeen|army|Fremdwörter
+das Komitee|die Komitees|committee|Fremdwörter
+der Kaffee|die Kaffees|coffee|Fremdwörter
+das Café|die Cafés|café|Fremdwörter
+die Fantasie|die Fantasien|imagination|Fremdwörter
+die Fotografie|die Fotografien|photography|Fremdwörter
+das Telefon|die Telefone|telephone|Fremdwörter
+der Elefant|die Elefanten|elephant|Fremdwörter
+das Alphabet|die Alphabete|alphabet|Fremdwörter
+die Grafik|die Grafiken|graphic|Fremdwörter
+das Rezept|die Rezepte|recipe|Fremdwörter
+der Rezipient|die Rezipienten|recipient|Fremdwörter
+die Zivilisation|die Zivilisationen|civilisation|Fremdwörter
+das Zentrum|die Zentren|centre|Fremdwörter
+der Zyklus|die Zyklen|cycle|Fremdwörter
+der Zirkus|die Zirkusse|circus|Fremdwörter
+die Bibliothek|die Bibliotheken|library|Fremdwörter
+die Hygiene||hygiene|Fremdwörter
+das System|die Systeme|system|Fremdwörter
+das Symbol|die Symbole|symbol|Fremdwörter
+der Typ|die Typen|type|Fremdwörter
+die Pyramide|die Pyramiden|pyramid|Fremdwörter
+die Analyse|die Analysen|analysis|Fremdwörter
+der Vokal|die Vokale|vowel|Fremdwörter
+der Konsonant|die Konsonanten|consonant|Fremdwörter
+der Dialekt|die Dialekte|dialect|Fremdwörter
+# Nominalisierungen
+das Lesen||reading|Nominalisierung
+das Schreiben||writing|Nominalisierung
+das Lernen||learning|Nominalisierung
+das Rauchen||smoking|Nominalisierung
+das Warten||waiting|Nominalisierung
+das Einkaufen||shopping|Nominalisierung
+das Zusammenleben||living together|Nominalisierung
+das Verhalten||behaviour|Nominalisierung
+das Verständnis||understanding|Nominalisierung
+das Wissen||knowledge|Nominalisierung
+das Können||ability|Nominalisierung
+das Gute||the good|Nominalisierung
+das Schöne||the beautiful|Nominalisierung
+das Wichtigste||the most important thing|Nominalisierung
+das Neue||the new|Nominalisierung
+etwas Neues||something new|Nominalisierung
+nichts Besonderes||nothing special|Nominalisierung
+alles Gute||all the best|Nominalisierung
+viel Erfolg||good luck|Nominalisierung
+der Deutsche|die Deutschen|German (person)|Nominalisierung
+die Deutsche|die Deutschen|German (woman)|Nominalisierung
+der Erwachsene|die Erwachsenen|adult|Nominalisierung
+der Jugendliche|die Jugendlichen|young person|Nominalisierung
+der Angestellte|die Angestellten|employee|Nominalisierung
+der Bekannte|die Bekannten|acquaintance|Nominalisierung
+der Verwandte|die Verwandten|relative|Nominalisierung
+der Vorsitzende|die Vorsitzenden|chairperson|Nominalisierung
+der Abgeordnete|die Abgeordneten|member of parliament|Nominalisierung
+der Arbeitslose|die Arbeitslosen|unemployed person|Nominalisierung
+der Kranke|die Kranken|sick person|Nominalisierung
+im Allgemeinen||in general|Nominalisierung
+im Großen und Ganzen||on the whole|Nominalisierung
+im Folgenden||in the following|Nominalisierung
+des Weiteren||furthermore|Nominalisierung
+zum ersten Mal||for the first time|Nominalisierung
+am Anfang||at the beginning|Nominalisierung
+am Ende||at the end|Nominalisierung
+zu Ende||over / finished|Nominalisierung
+heute Morgen||this morning|Nominalisierung
+morgen früh||tomorrow morning|Nominalisierung
+gestern Abend||yesterday evening|Nominalisierung
+am Montagabend||on Monday evening|Nominalisierung
+# Konjunktiv & Modalpartikeln
+hätte||would have|Konjunktiv
+wäre||would be|Konjunktiv
+könnte||could|Konjunktiv
+müsste||would have to|Konjunktiv
+dürfte||might|Konjunktiv
+sollte||should|Konjunktiv
+wollte||wanted|Konjunktiv
+würde||would|Konjunktiv
+wüsste||would know|Konjunktiv
+käme||would come|Konjunktiv
+ginge||would go|Konjunktiv
+gäbe||there would be|Konjunktiv
+ließe||would let|Konjunktiv
+bräuchte||would need|Konjunktiv
+eigentlich||actually|Partikel
+überhaupt||at all|Partikel
+sowieso||anyway|Partikel
+ohnehin||anyway|Partikel
+keineswegs||by no means|Partikel
+durchaus||quite / certainly|Partikel
+zumindest||at least|Partikel
+wenigstens||at least|Partikel
+mindestens||at least (number)|Partikel
+höchstens||at most|Partikel
+äußerst||extremely|Partikel
+ausschließlich||exclusively|Partikel
+vorwiegend||predominantly|Partikel
+größtenteils||for the most part|Partikel
+weitgehend||largely|Partikel
+offensichtlich||obviously|Partikel
+anscheinend||apparently|Partikel
+scheinbar||seemingly|Partikel
+vermutlich||presumably|Partikel
+voraussichtlich||expected|Partikel
+# Formelle Sprache & Verwaltung
+die Verwaltung|die Verwaltungen|administration|Formell
+die Verordnung|die Verordnungen|regulation|Formell
+die Vorschrift|die Vorschriften|rule|Formell
+die Maßnahme|die Maßnahmen|measure|Formell
+die Genehmigung|die Genehmigungen|permission|Formell
+die Verpflichtung|die Verpflichtungen|obligation|Formell
+die Berechtigung|die Berechtigungen|entitlement|Formell
+die Voraussetzung|die Voraussetzungen|prerequisite|Formell
+die Ausnahme|die Ausnahmen|exception|Formell
+der Widerspruch|die Widersprüche|objection|Formell
+die Beschwerdestelle|die Beschwerdestellen|complaints office|Formell
+die Stellungnahme|die Stellungnahmen|statement|Formell
+die Einschätzung|die Einschätzungen|assessment|Formell
+die Rücksprache|die Rücksprachen|consultation|Formell
+die Inanspruchnahme||use (of a service)|Formell
+die Gewährleistung|die Gewährleistungen|warranty|Formell
+die Haftung||liability|Formell
+der Schadensersatz||compensation|Formell
+die Entschädigung|die Entschädigungen|compensation|Formell
+die Verjährung||statute of limitations|Formell
+die Rechtsgrundlage|die Rechtsgrundlagen|legal basis|Formell
+die Datenschutzerklärung|die Datenschutzerklärungen|privacy policy|Formell
+die Allgemeinen Geschäftsbedingungen||terms and conditions|Formell
+der Sachverhalt|die Sachverhalte|facts of the matter|Formell
+die Angelegenheit|die Angelegenheiten|matter|Formell
+der Zeitraum|die Zeiträume|period|Formell
+der Zeitpunkt|die Zeitpunkte|point in time|Formell
+die Zwischenzeit||meantime|Formell
+unverzüglich||immediately|Formell
+umgehend||promptly|Formell
+fristgerecht||within the deadline|Formell
+gegebenenfalls||if applicable|Formell
+diesbezüglich||in this regard|Formell
+infolgedessen||consequently|Formell
+dementsprechend||accordingly|Formell
+hinsichtlich||with regard to|Formell
+aufgrund||due to|Formell
+anhand||on the basis of|Formell
+mithilfe||with the help of|Formell
+zugunsten||in favour of|Formell
+zulasten||at the expense of|Formell
+stattdessen||instead|Formell
+trotz||despite|Formell
+wegen||because of|Formell
+innerhalb||within|Formell
+außerhalb||outside|Formell
+gewährleisten||to guarantee|Formell
+veranlassen||to arrange|Formell
+berücksichtigen||to consider|Formell
+beanstanden||to object to|Formell
+in Anspruch nehmen||to make use of|Formell
+zur Verfügung stellen||to provide|Formell
+in Kraft treten||to come into force|Formell
+Bezug nehmen||to refer|Formell
+Rücksicht nehmen||to be considerate|Formell
+Stellung nehmen||to comment|Formell
+# Wissenschaft & Studium
+die Wissenschaft|die Wissenschaften|science|Wissenschaft
+der Wissenschaftler|die Wissenschaftler|scientist|Wissenschaft
+die Forschung|die Forschungen|research|Wissenschaft
+die Untersuchung|die Untersuchungen|study|Wissenschaft
+die Erkenntnis|die Erkenntnisse|insight|Wissenschaft
+die Erhebung|die Erhebungen|survey|Wissenschaft
+die Auswertung|die Auswertungen|evaluation|Wissenschaft
+das Verfahren|die Verfahren|procedure|Wissenschaft
+der Ansatz|die Ansätze|approach|Wissenschaft
+die Schlussfolgerung|die Schlussfolgerungen|conclusion|Wissenschaft
+die Zusammenfassung|die Zusammenfassungen|summary|Wissenschaft
+das Inhaltsverzeichnis|die Inhaltsverzeichnisse|table of contents|Wissenschaft
+das Literaturverzeichnis|die Literaturverzeichnisse|bibliography|Wissenschaft
+die Fußnote|die Fußnoten|footnote|Wissenschaft
+das Zitat|die Zitate|quotation|Wissenschaft
+die Hausarbeit|die Hausarbeiten|term paper|Wissenschaft
+die Abschlussarbeit|die Abschlussarbeiten|final thesis|Wissenschaft
+die Bachelorarbeit|die Bachelorarbeiten|bachelor's thesis|Wissenschaft
+die Masterarbeit|die Masterarbeiten|master's thesis|Wissenschaft
+die Prüfungsordnung|die Prüfungsordnungen|examination regulations|Wissenschaft
+das Prüfungsamt|die Prüfungsämter|examinations office|Wissenschaft
+die Immatrikulation|die Immatrikulationen|enrolment|Wissenschaft
+die Exmatrikulation|die Exmatrikulationen|de-registration|Wissenschaft
+die Regelstudienzeit||standard period of study|Wissenschaft
+der Leistungsnachweis|die Leistungsnachweise|proof of achievement|Wissenschaft
+die Leistungspunkte||credit points|Wissenschaft
+das Auslandssemester|die Auslandssemester|semester abroad|Wissenschaft
+wissenschaftlich||scientific|Wissenschaft
+theoretisch||theoretical|Wissenschaft
+empirisch||empirical|Wissenschaft
+statistisch||statistical|Wissenschaft
+objektiv||objective|Wissenschaft
+subjektiv||subjective|Wissenschaft
+relevant||relevant|Wissenschaft
+komplex||complex|Wissenschaft
+abstrakt||abstract|Wissenschaft
+konkret||concrete|Wissenschaft
+analysieren||to analyse|Wissenschaft
+interpretieren||to interpret|Wissenschaft
+definieren||to define|Wissenschaft
+argumentieren||to argue|Wissenschaft
+kritisieren||to criticise|Wissenschaft
+zitieren||to quote|Wissenschaft
+recherchieren||to research|Wissenschaft
+präsentieren||to present|Wissenschaft
+diskutieren||to discuss|Wissenschaft
+ableiten||to derive|Wissenschaft
+nachweisen||to prove|Wissenschaft
+widerlegen||to refute|Wissenschaft
+voraussetzen||to presuppose|Wissenschaft
+# Häufig verwechselt
+das||the / that (article/pronoun)|Verwechslung
+dass||that (conjunction)|Verwechslung
+seit||since|Verwechslung
+seid||(you) are|Verwechslung
+wieder||again|Verwechslung
+wider||against|Verwechslung
+wahr||true|Verwechslung
+war||was|Verwechslung
+das Lied|die Lieder|song|Verwechslung
+das Lid|die Lider|eyelid|Verwechslung
+die Wahl|die Wahlen|choice / election|Verwechslung
+der Wal|die Wale|whale|Verwechslung
+die Saite|die Saiten|string (instrument)|Verwechslung
+die Seite|die Seiten|page / side|Verwechslung
+das Meer|die Meere|sea|Verwechslung
+mehr||more|Verwechslung
+die Lehre|die Lehren|apprenticeship / teaching|Verwechslung
+die Leere||emptiness|Verwechslung
+der Rat|die Räte|advice / council|Verwechslung
+das Rad|die Räder|wheel|Verwechslung
+tot||dead|Verwechslung
+der Tod|die Tode|death|Verwechslung
+die Stadt|die Städte|city|Verwechslung
+statt||instead of|Verwechslung
+die Statt||place (archaic, in anstatt)|Verwechslung
+fiel||fell|Verwechslung
+viel||much|Verwechslung
+die Miene|die Mienen|facial expression|Verwechslung
+die Mine|die Minen|mine|Verwechslung
+der Stil|die Stile|style|Verwechslung
+der Stiel|die Stiele|stalk / handle|Verwechslung
+das Mal|die Male|time (occasion)|Verwechslung
+mal||times / once (particle)|Verwechslung
+die Weise|die Weisen|manner|Verwechslung
+die Waise|die Waisen|orphan|Verwechslung
+die Ferien||holidays|Verwechslung
+die Fähre|die Fähren|ferry|Verwechslung
+das Boot|die Boote|boat|Verwechslung
+bot||offered|Verwechslung

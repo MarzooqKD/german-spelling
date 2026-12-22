@@ -9,10 +9,9 @@
 
 import { t, tx, esc, gloss } from '../i18n.js';
 import { icons } from '../icons.js';
-import { isCorrect } from '../checker.js';
 import { speakItem, stopSpeech, noGermanVoice, onVoicesChanged } from '../speech.js';
 import {
-  activeSession, currentEntry, currentItem, recordAttempt, closeEntry, advance, endSession, expectedAnswer,
+  activeSession, currentEntry, currentItem, submitAnswer, closeEntry, advance, endSession, expectedAnswer,
 } from '../session.js';
 
 const LONG_PRESS_MS = 400;
@@ -235,8 +234,7 @@ export function mountDrill(root, { onDone }) {
     const typed = input.value;
     if (!typed.trim()) return;
     const item = currentItem();
-    const ok = isCorrect(typed, expectedAnswer(item));
-    recordAttempt(typed, ok);
+    const { ok } = submitAnswer(typed);
 
     if (ok) {
       busy = true;

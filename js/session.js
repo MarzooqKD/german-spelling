@@ -4,6 +4,7 @@
 
 import { data, itemById, expectedAnswer } from './data.js';
 import { getState, saveState } from './store.js';
+import { check, itemContext } from './checker.js';
 import { dayKey, addDays } from './dates.js';
 import { dueIds, REVIEW_CAP, newWordsPerDay, unseenWords, LEVELS } from './srs.js';
 
@@ -67,8 +68,10 @@ export function currentItem() {
   return e ? itemById(e.id) : null;
 }
 
-/** Record one submitted answer. Returns 'right' | 'wrong'. */
-export function recordAttempt(typed, ok) {
+/** Check the typed answer for the current item, record the attempt, return the result. */
+export function submitAnswer(typed) {
+  const item = currentItem();
+  const result = check(typed, expectedAnswer(item), itemContext(item));
   const state = getState();
   const e = currentEntry();
   const first = e.tries === 0;
@@ -76,14 +79,14 @@ export function recordAttempt(typed, ok) {
     t: new Date().toISOString(),
     item: e.id,
     typed,
-    ok,
-    type: null,       // classification arrives with the checker in step 3
+    ok: result.ok,
+    type: result.type,
     first,
   });
-  if (first) e.firstOk = ok;
-  if (!ok) e.tries++;
+  if (first) e.firstOk = result.ok;
+  if (!result.ok) e.tries++;
   saveState();
-  return ok ? 'right' : 'wrong';
+  return result;
 }
 
 /** Close the current item: 'right' (solved) or 'wrong' (given up after 3 misses). */

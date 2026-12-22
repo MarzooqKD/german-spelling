@@ -1,6 +1,7 @@
 // Derived numbers for Heute (and later Fehler). Pure functions of state + data.
 
 import { data, itemById, isSentenceId, expectedAnswer } from './data.js';
+import { check, itemContext } from './checker.js';
 import { addDays, dayKey, weekKeys } from './dates.js';
 import { nextLevel, reviewsDueToday, newWordsToday, rollingAccuracy, LEVEL_UP_ACCURACY } from './srs.js';
 
@@ -71,42 +72,39 @@ export function weakestType(attempts) {
 }
 
 /**
- * Rough wrong-letter marks on `expected` from a common prefix/suffix with `typed`.
- * Build step 3 replaces this with the checker's real diff.
- * Returns { start, end }: the range of `expected` to mark.
+ * Chip segments for a wrong word: the expected answer with the letters the learner got
+ * wrong marked (checker diff). Words show only their form when the mistake is inside it
+ * ("Schlüssel", not "der Schlüssel, die Schlüssel"). Returns [{ text, wrong }].
  */
-export function roughMarks(typed, expected) {
-  let p = 0;
-  while (p < typed.length && p < expected.length && typed[p] === expected[p]) p++;
-  let s = 0;
-  while (
-    s < typed.length - p && s < expected.length - p &&
-    typed[typed.length - 1 - s] === expected[expected.length - 1 - s]
-  ) s++;
-  let end = expected.length - s;
-  // A pure deletion (nothing missing from expected) still marks the letter after the gap.
-  if (end <= p) end = Math.min(p + 1, expected.length);
-  return { start: p, end };
-}
+export function chipSegments(item, typed) {
+  const r = check(typed ?? '', expectedAnswer(item), itemContext(item));
+  const expected = r.expected;
+  const chars = [...expected];
+  const marks = r.ok ? chars.map(() => false) : r.marks.expected.slice();
+  // Only extra letters typed (nothing missing or swapped): mark where they went in.
+  if (!r.ok && !marks.some(Boolean)) {
+    const i = r.marks.typed.indexOf(true);
+    if (i >= 0 && chars.length) marks[Math.min(i, chars.length - 1)] = true;
+  }
 
-function chipFor(item, typed) {
-  const expected = expectedAnswer(item);
-  const { start, end } = roughMarks(typed ?? '', expected);
-  // Words: show only the form when the mistake is inside it ("Schlüssel", not the plural).
-  let text = expected, offset = 0;
+  let from = 0, to = chars.length;
   if (!isSentenceId(item.id) && item.form) {
     const at = expected.indexOf(item.form);
-    if (at >= 0 && start >= at && end <= at + item.form.length) {
-      text = item.form;
-      offset = at;
+    const first = marks.indexOf(true), last = marks.lastIndexOf(true);
+    if (at >= 0 && first >= at && last < at + [...item.form].length) {
+      from = [...expected.slice(0, at)].length;
+      to = from + [...item.form].length;
     }
   }
-  const a = start - offset, b = end - offset;
-  return [
-    { text: text.slice(0, a), wrong: false },
-    { text: text.slice(a, b), wrong: true },
-    { text: text.slice(b), wrong: false },
-  ].filter((seg) => seg.text);
+
+  const segs = [];
+  for (let i = from; i < to; i++) {
+    const wrong = marks[i];
+    const last = segs[segs.length - 1];
+    if (last && last.wrong === wrong) last.text += chars[i];
+    else segs.push({ text: chars[i], wrong });
+  }
+  return segs;
 }
 
 const localDay = (iso) => dayKey(new Date(iso));
@@ -158,7 +156,7 @@ export function buildHomeModel(state, now = new Date()) {
         .map(([id, typed]) => ({ id, item: itemById(id), typed }))
         .filter((x) => x.item)
         .slice(0, 6)
-        .map((x) => chipFor(x.item, x.typed)),
+        .map((x) => chipSegments(x.item, x.typed)),
     };
   }
 

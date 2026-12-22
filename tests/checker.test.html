@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checker-Tests</title>
+<style>
+  :root { color-scheme: light dark; --ok: #2E7D32; --bad: #A61B1B; --muted: #6B6560; --line: #EADFD3; }
+  @media (prefers-color-scheme: dark) { :root { --ok: #4CAF50; --bad: #E05252; --muted: #B5ABA2; --line: #3A322E; } }
+  body { font: 14px/1.4 system-ui, -apple-system, sans-serif; margin: 16px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  #summary { font-size: 16px; font-weight: 600; margin: 8px 0 16px; }
+  #summary.ok { color: var(--ok); } #summary.bad { color: var(--bad); }
+  h2 { font-size: 15px; margin: 20px 0 6px; }
+  table { border-collapse: collapse; width: 100%; }
+  td { border-top: 1px solid var(--line); padding: 4px 6px; vertical-align: top; overflow-wrap: anywhere; }
+  @media (max-width: 480px) { body { margin: 12px; font-size: 13px; } td { padding: 4px 3px; } }
+  td.de { font-family: Georgia, serif; }
+  td.res { font-weight: 600; white-space: nowrap; }
+  tr.pass td.res { color: var(--ok); } tr.fail td.res { color: var(--bad); }
+  tr.fail { background: color-mix(in srgb, var(--bad) 10%, transparent); }
+  .muted { color: var(--muted); }
+  u { color: var(--bad); text-decoration-color: var(--bad); }
+</style>
+</head>
+<body>
+<h1>Checker-Tests</h1>
+<div class="muted">js/checker.js · BRIEF.md §4</div>
+<div id="summary">…</div>
+<div id="out"></div>
+
+<script type="module">
+  import { classify, isCorrect, check } from '../js/checker.js';
+  import { BRIEF_PAIRS, EXTRA_PAIRS, CORRECT, NOT_CORRECT } from './checker.cases.js';
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const marked = (text, marks) => [...text].map((ch, i) => (marks[i] ? `<u>${esc(ch)}</u>` : esc(ch))).join('');
+
+  let pass = 0, fail = 0;
+  const out = document.getElementById('out');
+
+  function section(title, head, rows) {
+    out.insertAdjacentHTML('beforeend', `<h2>${esc(title)}</h2><table><tr class="muted">${head.map((h) => `<td>${h}</td>`).join('')}</tr>${rows.join('')}</table>`);
+  }
+
+  function pairRows(cases) {
+    return cases.map(([typed, expected, want, ctx]) => {
+      const got = classify(typed, expected, ctx);
+      const ok = got === want;
+      ok ? pass++ : fail++;
+      const r = check(typed, expected, ctx);
+      const typedHTML = r.marks ? marked(r.typed, r.marks.typed) : esc(typed);
+      return `<tr class="${ok ? 'pass' : 'fail'}"><td class="res">${ok ? 'OK' : 'FEHLER'}</td>
+        <td class="de">${typedHTML}</td><td class="de">${esc(expected)}</td><td>${esc(want)}</td><td>${esc(got)}</td></tr>`;
+    });
+  }
+
+  function boolRows(cases, want) {
+    return cases.map(([typed, expected, ctx]) => {
+      const ok = isCorrect(typed, expected, ctx) === want;
+      ok ? pass++ : fail++;
+      return `<tr class="${ok ? 'pass' : 'fail'}"><td class="res">${ok ? 'OK' : 'FEHLER'}</td>
+        <td class="de">${esc(JSON.stringify(typed))}</td><td class="de">${esc(expected)}</td></tr>`;
+    });
+  }
+
+  const head = ['', 'getippt', 'erwartet', 'soll', 'ist'];
+  section('Paare aus BRIEF.md §4', head, pairRows(BRIEF_PAIRS));
+  section('Weitere Paare', head, pairRows(EXTRA_PAIRS));
+  section('Muss richtig sein', ['', 'getippt', 'erwartet'], boolRows(CORRECT, true));
+  section('Darf nicht richtig sein', ['', 'getippt', 'erwartet'], boolRows(NOT_CORRECT, false));
+
+  const s = document.getElementById('summary');
+  s.textContent = `${pass} bestanden, ${fail} fehlgeschlagen`;
+  s.className = fail ? 'bad' : 'ok';
+  document.title = `${fail ? '✗' : '✓'} Checker-Tests`;
+</script>
+</body>
+</html>
